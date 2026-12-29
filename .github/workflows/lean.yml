@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 360
 
     env:
-      LEAN_NUM_THREADS: 2
+      LEAN_NUM_THREADS: 4
 
     steps:
       - name: Checkout
