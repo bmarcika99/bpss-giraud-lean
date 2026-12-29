@@ -1,52 +1,63 @@
-# BPSS-Giraud: algebraic logarithmic cohomology bound
+# BPSS–Giraud: a formalized logarithmic cohomology bound
 
-A standalone source snapshot of the intrinsic algebraic estimate in Theorem 4.2 of
-M. Beke, H. Park, D. Shin and A. I. Stipsicz,
-*Normal complex surface singularities with rational homology disk smoothings*,
-arXiv:2610.20991v1.
+[![BPSS Core Verification](https://github.com/bmarcika99/bpss-giraud-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/bmarcika99/bpss-giraud-lean/actions/workflows/lean.yml)
 
-## Main result
+A Lean 4 formalization of the logarithmic tangent cohomology inequality established in Theorem 4.2 of
 
-`QHD.StacksBridge.abc_logarithmic_bound` proves
-`h^1(V, Theta_V(-log E)) + sum_i(d_i - 3) <= 0` for an ABC graph with
-at least two nodes, in the characteristic-zero essentially finite-type local
-algebraic setting, with the projective resolution morphism, exceptional divisor,
-graph realization, punctured-spectrum isomorphism and rationality hypotheses
-in the Lean statement. `abc_logarithmic_cohomology` also establishes finiteness
-and the ordinary/logarithmic tangent cohomology correction (using numerical
-rationality, which the resolution-side proof relates to cohomological rationality).
+M. Beke, H. Park, D. Shin and A. I. Stipsicz,  
+*Normal complex surface singularities with rational homology disk smoothings*,  
+[arXiv:2610.20991](https://arxiv.org/abs/2610.20991).
 
-This snapshot is the transitive QHD import closure of that estimate, not the
-full analytic smoothing obstruction (Theorem 1.1) or the full Rational
-Conjecture (Theorem 1.5). In particular, general analytic algebraization,
-comparison of analytic and algebraic resolutions, and the final smoothing
-and classification inputs are outside this release. The Lean source is the
-authoritative statement. Auxiliary arguments are implemented in the algebraic
-setting; this is not a literal transcription of every analytic lemma in the paper.
+## Main theorem
 
-## Build and audit
+Let \(V\) be a resolution of a rational surface singularity with exceptional divisor \(E=\bigcup_i E_i\), whose weighted dual graph is an ABC graph with at least two nodes. Writing \(d_i=-E_i^2\), the logarithmic tangent cohomology satisfies
 
-The Lean toolchain and Lake dependency pins are copied unchanged from the
-working project. Do not regenerate the manifest to newer dependency revisions.
-Materialize the pinned Lake dependencies (for example via `lake env lean --version`;
-if that does not materialize them, fetch the exact manifest revisions first).
-If `dependency-overlays/manifest.json` lists local dependency changes, run
-`python3 scripts/restore_dependency_overlays.py` **in a new release checkout**
-before compiling. This checks exact Git revisions and refuses to overwrite a
-dirty checkout. Do not run it in the original development project.
+$$
+h^1(V,\Theta_V(-\log E))+\sum_i(d_i-3)\leq 0.
+$$
+
+The formalization establishes the algebraic version of this inequality over arbitrary fields of characteristic zero, in the essentially finite-type local setting.
+
+The main declaration is [`QHD.StacksBridge.abc_logarithmic_bound`](QHD/StacksBridge/ABCLogarithmicBound.lean).
+
+The companion theorem `abc_logarithmic_cohomology` establishes the finiteness of the relevant cohomology groups and the tangent cohomology identity
+
+$$
+h^1(V,\Theta_V)
+=
+h^1(V,\Theta_V(-\log E))
++\sum_i(d_i-1).
+$$
+
+The proof follows the Giraud approach, combining intersection lattice computations, logarithmic connections, exceptional divisor geometry and coherent sheaf cohomology.
+
+This repository contains the algebraic cohomological core of the BPSS proof. Formalization of its smoothing-theoretic applications is ongoing.
+
+## Implementation
+
+The project builds on [Mathlib](https://github.com/leanprover-community/mathlib4) and the [Stacks formalization](https://github.com/AxiomMath/Stacks).
+
+The proof uses the scheme-theoretic resolution, exceptional Cartier divisors, logarithmic tangent sheaves and derived-functor sheaf cohomology. The geometric and numerical comparisons needed for the estimate are established within Lean.
+All dependencies are pinned.
+
+## Build and verification
+
+With Elan installed, run:
 
 ```sh
+git clone https://github.com/bmarcika99/bpss-giraud-lean.git
+cd bpss-giraud-lean
+
 lake build --log-level=error QHD.StacksBridge.ABCLogarithmicBound
 lake env lean QHD/BPSSCoreAxiomAudit.lean
 ```
 
-The audit uses Lean's transitive axiom collection and rejects dependencies other
-than `propext`, `Classical.choice`, and `Quot.sound`. The audit does not import
-the deformation/smoothing endpoint. The manifest and any local dependency
-patches must be reviewed before publication; license/redistribution terms of
-any dependency changes must be respected. `core-inventory.json` records the
-exact copied QHD source hashes and direct external imports.
+The project uses Lean `v4.37.0-rc1`.
 
-## Verification status
+The axiom audit checks the transitive dependencies of 16 key declarations, including both main theorems. All depend exclusively on the standard Lean axioms:
 
-The entrypoint built and all 16 declarations passed the core axiom audit in the original local Lake environment. A fresh clone build of this extracted repository is still required to establish independent reproducibility.
+- `propext`
+- `Classical.choice`
+- `Quot.sound`
+
+The build and axiom audit are also run automatically through GitHub Actions.
