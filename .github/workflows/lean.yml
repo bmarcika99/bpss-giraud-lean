@@ -1,0 +1,44 @@
+name: BPSS Core Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    env:
+      LEAN_NUM_THREADS: 2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Lean and Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      - name: Build BPSS theorem
+        run: |
+          lake build --log-level=error \
+            QHD.StacksBridge.ABCLogarithmicBound
+
+      - name: Verify axiom dependencies
+        run: |
+          lake env lean QHD/BPSSCoreAxiomAudit.lean
+
+      - name: Check pristine Stacks
+        run: |
+          test -z "$(git -C .lake/packages/Stacks status --porcelain)"
