@@ -1,0 +1,17 @@
+name = "qhd"
+version = "0.1.0"
+defaultTargets = ["QHD"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"
+
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks.git"
+rev = "0fda22615cc667db43a1f335ab21abba659c976e"
+
+[[lean_lib]]
+name = "QHD"

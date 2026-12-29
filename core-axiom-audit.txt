@@ -1,0 +1,31 @@
+'QHD.StacksBridge.LogTangent.closedIdeal_qc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.LogTangent.affineUnit_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.LogTangent.conormalDifferential_affine_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.LogTangent.normalDerivativeMap_affine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.LogTangent.normalDerivativeMap_subscheme_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.OpenCech.Cover.app_zero_iff_on_affines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.OpenCech.ComponentEquation.normal_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.OpenCech.NormalChart.normal_kernel_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.OpenCech.TangentCharts.equationPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.OpenCech.TangentCharts.equation_kernel_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.OpenCech.TangentCharts.logarithmicTangentSubmodule_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.OpenCech.TangentCharts.exists_logarithmicTangentIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.CanonicalGeometry.intrinsic_logarithmic_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.LineFrameGeometry.logarithmic_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.abc_logarithmic_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.abc_logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the axiom check for all 16 declarations.
