@@ -19,19 +19,28 @@ $$
 The formalization establishes the algebraic version of this inequality over arbitrary fields of characteristic zero, in the essentially finite-type local setting.
 
 The main declaration is [`QHD.StacksBridge.abc_logarithmic_bound`](QHD/StacksBridge/ABCLogarithmicBound.lean).
-
 The companion theorem `abc_logarithmic_cohomology` establishes the finiteness of the relevant cohomology groups and the tangent cohomology identity
 
 $$
-h^1(V,\Theta_V)
-=
-h^1(V,\Theta_V(-\log E))
-+\sum_i(d_i-1).
+h^1(V,\Theta_V)=h^1(V,\Theta_V(-\log E))+\sum_i(d_i-1).
 $$
+
 
 The proof follows the Giraud approach, combining intersection lattice computations, logarithmic connections, exceptional divisor geometry and coherent sheaf cohomology.
 
-This repository contains the algebraic cohomological core of the BPSS proof. Formalization of its smoothing-theoretic applications is ongoing.
+This repository contains the algebraic cohomological core of the BPSS proof. 
+
+## Application to rational homology disk smoothings
+
+Together with established results in the literature, the formalized inequality implies Theorem 1.1 of BPSS:
+
+**A normal complex surface singularity whose minimal good resolution graph has at least two nodes does not admit a rational homology disk (QHD) smoothing.**
+
+Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes A, B or C.
+
+By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
+
+The formalization of these classical comparison and smoothing-theoretic results is ongoing.
 
 ## Implementation
 
