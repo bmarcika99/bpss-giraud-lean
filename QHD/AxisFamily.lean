@@ -18,7 +18,7 @@ set_option synthInstance.maxHeartbeats 300000
 attribute [local instance] normalSum_qc CartierConfiguration.logLine_coherent
 
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
-    {K A : Type u} [Field K] [CommRing A] [Algebra ℚ K] [CharZero K]
+    {K A : Type u} [Field K] [CommRing A]
     {X : Scheme.{u}} {E : ι → X.IdealSheafData} {T : X.Modules}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
     {k : Kind} {g : QHD.Lattice.Graph} {m : ℕ} {Y : ι → EmbeddedLine ρ f}
@@ -65,7 +65,8 @@ def crossing (b : Built k g m) (a : MatrixRealization g k.finalWeight M) : Cross
     M.canonicalCycle
 
 include G in
-theorem bound [IsLocalRing A] [IsNoetherianRing A] [IsProper f]
+theorem bound [Algebra ℚ K] [CharZero K]
+    [IsLocalRing A] [IsNoetherianRing A] [IsProper f]
     (r : ExceptionalFamily f E) (b : Built k g m) (a : MatrixRealization g k.finalWeight M) :
     (hDim ρ f 1 D.presentation.logSheaf : ℤ) + M.matrixFramingSum ≤ 0 :=
   (G.crossing b a).bound r b a

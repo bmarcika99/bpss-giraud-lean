@@ -20,8 +20,21 @@ set_option synthInstance.maxHeartbeats 200000
 variable {K R : Type u} [Field K] [CommRing R]
 variable {H : Type w} [Field H] [Algebra K H] {j : R →+* H}
 open QHD.Numerical
-variable {ι : Type v} [Fintype ι] [DecidableEq ι] [Algebra ℚ K] [CharZero K]
-    {M : Intersection ι} {d : PowerData K H M} {B : ParameterAtlas d}
+variable {ι : Type v} [Fintype ι] [DecidableEq ι]
+    {M : Intersection ι}
+
+theorem area_change (d : PowerData K H M) (a : Coordinates K H) (δ ε : Derivation K H H) :
+    area d.coordinates δ ε = area a δ ε * a.jac d.plane :=
+  determinant a δ ε d.coordinates.ξ d.coordinates.η
+
+theorem jacobian_change (d : PowerData K H M) (a : Coordinates K H) (z t : H) :
+    jacobian a z t = a.jac d.plane * jacobian d.coordinates z t := by
+  have e := determinant d.coordinates a.D a.E z t
+  unfold area at e
+  rw [mul_comm (a.E z),mul_comm (a.E d.coordinates.ξ)] at e
+  exact e
+
+variable {d : PowerData K H M} {B : ParameterAtlas d}
     {V : Places B.atlas} {x : ι → R}
 
 structure PrincipalData (B : ParameterAtlas d) (V : Places B.atlas) (j : R →+* H)
@@ -71,16 +84,6 @@ theorem parameters (p : V.Point) :
       simp
     exact aux C.val (V.ordinary C.property)
 
-theorem area_change (d : PowerData K H M) (a : Coordinates K H) (δ ε : Derivation K H H) :
-    area d.coordinates δ ε = area a δ ε * a.jac d.plane :=
-  determinant a δ ε d.coordinates.ξ d.coordinates.η
-
-theorem jacobian_change (d : PowerData K H M) (a : Coordinates K H) (z t : H) :
-    jacobian a z t = a.jac d.plane * jacobian d.coordinates z t := by
-  have e := determinant d.coordinates a.D a.E z t
-  unfold area at e
-  rw [mul_comm (a.E z),mul_comm (a.E d.coordinates.ξ)] at e
-  exact e
 
 namespace PrincipalData
 

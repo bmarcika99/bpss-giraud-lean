@@ -43,6 +43,35 @@ theorem exists_resolution_charts_cartier [Infinite K] {ρ : K →+* A}
     (M.cutConnected_of_connected (b.realized_connected a)) rat a.simple
     (M.leafPeelable_of_support_acyclic (b.realized_tree a).isAcyclic)
 
+/-- Construct the same resolution charts using only a finite number
+of distinct ground-field scalars. -/
+theorem exists_resolution_charts_cartier_of_enoughScalars {ρ : K →+* A}
+    {C : ι → EmbeddedLine ρ f}
+    (many : QHD.GoodCharacteristic.EnoughScalars K ((Fintype.card ι)^2+1))
+    (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
+    (r : ExceptionalFamily f E) (D : CartierConfiguration C E M)
+    (rat : M.RationalNumerical) :
+    ∃ (C' : ι → EmbeddedLine ρ f) (V : Cover X), Nonempty (TangentCharts C' E M V) := by
+  obtain ⟨i,_⟩ := (SimpleGraph.connected_iff_exists_forall_reachable M.supportGraph).mp
+    (b.realized_connected a)
+  letI : Nonempty ι := ⟨i⟩
+  exact exists_tangent_charts_cartier_of_enoughScalars many r D (abc_diagonal_bounds b a).1
+    (M.cutConnected_of_connected (b.realized_connected a)) rat a.simple
+    (M.leafPeelable_of_support_acyclic (b.realized_tree a).isAcyclic)
+
+omit [IsProper f] in
+theorem exists_resolution_charts_of_full_exceptional_divisor_of_enoughScalars
+    {ρ : K →+* A} {Y : ι → EmbeddedLine ρ f}
+    (many : QHD.GoodCharacteristic.EnoughScalars K ((Fintype.card ι)^2+1))
+    (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
+    (proj : IsProjectiveMorphism f) (iso : IsIso (f ∣_ puncturedSpectrum A))
+    (H : FullExceptionalDivisor Y M) (rat : M.RationalNumerical) :
+    ∃ (Y' : ι → EmbeddedLine ρ f) (V : Cover X),
+      Nonempty (TangentCharts Y' (lineIdeals Y) M V) := by
+  letI : IsProper f := isProper_of_isProjectiveMorphism f proj
+  exact exists_resolution_charts_cartier_of_enoughScalars many b a (H.family proj iso)
+    H.configuration rat
+
 /-- The Cartier tangent charts can be constructed directly from the
 punctured-fibre isomorphism condition, without separately postulating the
 zero-dimensionality of the punctured fibres. -/

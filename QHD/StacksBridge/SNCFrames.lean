@@ -24,7 +24,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1200000
 
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
-    {K A : Type u} [Field K] [CommRing A] [Algebra ℚ K] [CharZero K]
+    {K A : Type u} [Field K] [CommRing A]
     {X : Scheme.{u}} {E : ι → X.IdealSheafData} {O S L T N : X.Modules}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
     {Y : ι → EmbeddedLine ρ f} {d : PowerData K H M} {B : ParameterAtlas d}

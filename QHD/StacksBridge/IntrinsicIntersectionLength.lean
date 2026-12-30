@@ -323,6 +323,77 @@ theorem disjoint_off_edges (r : ExceptionalFamily f E) (D : CartierConfiguration
   by_contra meet
   exact (hU.proper ne meet) ((affine_intersections r D neg simple V U hU).nonedge i j ne no)
 
+include hcoh in
+/-- A simple edge has at most one geometric intersection point. The
+scalar quotient identifies any two primes containing its ideal. -/
+theorem intersection_subsingleton [IsNoetherianRing A] [IsProper f] (r : ExceptionalFamily f E)
+    (D : CartierConfiguration Y E M) (neg : ∀ i, M.entry i i ≤ -2)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1)
+    {i j : ι} (ne : i ≠ j) :
+    (((E i).support : Set X) ∩ ((E j).support : Set X)).Subsingleton := by
+  obtain ⟨V,hV,_⟩ := r.exists_cover_containing_crossings D neg
+  let U : X.affineOpens := ⟨V.U,V.affineU⟩
+  have inc := affine_intersections r D neg simple V U hV
+  intro x hx y hy
+  let x' : U.val := ⟨x,hV i j ne x hx.1 hx.2⟩
+  let y' : U.val := ⟨y,hV i j ne y hy.1 hy.2⟩
+  let I := (E i).ideal U ⊔ (E j).ideal U
+  let σ : K →+* Γ(X,U.val) :=
+    (scalars X U.val).comp ((baseRingHom A f).comp ρ)
+  have hpx : I ≤ (U.property.primeIdealOf x').asIdeal :=
+    sup_le ((CodimOne.support_iff (E i) U x').mp hx.1)
+      ((CodimOne.support_iff (E j) U x').mp hx.2)
+  have hpy : I ≤ (U.property.primeIdealOf y').asIdeal :=
+    sup_le ((CodimOne.support_iff (E i) U y').mp hy.1)
+      ((CodimOne.support_iff (E j) U y').mp hy.2)
+  have edge : M.Adjacent i j := by
+    by_contra hn
+    have ht : I = ⊤ := inc.nonedge i j ne hn
+    exact (U.property.primeIdealOf x').isPrime.ne_top
+      (top_le_iff.mp (ht ▸ hpx))
+  have eq (p : PrimeSpectrum Γ(X,U.val)) (hp : I ≤ p.asIdeal) : p.asIdeal = I := by
+    apply le_antisymm ?_ hp
+    intro t ht
+    obtain ⟨c,hc⟩ := inc.edge i j edge t
+    have hs : σ c ∈ p.asIdeal := by
+      have h := p.asIdeal.sub_mem ht (hp hc)
+      simpa only [sub_sub_cancel] using h
+    have hz : c = 0 := by
+      by_contra hn
+      have h := p.asIdeal.mul_mem_left (σ c⁻¹) hs
+      rw [← map_mul,inv_mul_cancel₀ hn,map_one] at h
+      exact p.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr h)
+    simpa only [hz,map_zero,sub_zero] using hc
+  have he : U.property.primeIdealOf x' = U.property.primeIdealOf y' :=
+    PrimeSpectrum.ext ((eq _ hpx).trans (eq _ hpy).symm)
+  exact (U.property.fromSpec_primeIdealOf x').symm.trans
+    ((congrArg (fun p => U.property.fromSpec p) he).trans
+      (U.property.fromSpec_primeIdealOf y'))
+
+include hcoh in
+/-- The actual crossing locus is bounded by the number of ordered pairs
+of graph vertices; this bound is independent of the ground field. -/
+theorem crossing_card_le [IsNoetherianRing A] [IsProper f] (r : ExceptionalFamily f E)
+    (D : CartierConfiguration Y E M) (neg : ∀ i, M.entry i i ≤ -2)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1) :
+    (r.finite_crossingLocus D neg).toFinset.card ≤ (Fintype.card ι)^2 := by
+  classical
+  let S := crossingLocus E
+  letI : Fintype S := (r.finite_crossingLocus D neg).fintype
+  have ex (x : S) : ∃ i j : ι, i ≠ j ∧ x.val ∈ (E i).support ∧
+      x.val ∈ (E j).support := x.property
+  choose a b ne ha hb using ex
+  let label : S → ι × ι := fun x => (a x,b x)
+  have hi : Function.Injective label := by
+    intro x y he
+    have ea : a x = a y := congrArg Prod.fst he
+    have eb : b x = b y := congrArg Prod.snd he
+    apply Subtype.ext
+    apply intersection_subsingleton r D neg simple (ne x) ⟨ha x,hb x⟩
+    exact ⟨ea.symm ▸ ha y,eb.symm ▸ hb y⟩
+  have hc := Fintype.card_le_of_injective label hi
+  simpa only [Fintype.card_prod,pow_two,Set.Finite.card_toFinset] using hc
+
 end QHD.StacksBridge.IntrinsicIntersection
 
 #print axioms QHD.StacksBridge.IntrinsicIntersection.length_eq

@@ -26,7 +26,7 @@ set_option synthInstance.maxHeartbeats 300000
 attribute [local instance] normalSum_qc CartierConfiguration.logLine_coherent
 
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
-    {K A : Type u} [Field K] [CommRing A] [Algebra ℚ K] [CharZero K]
+    {K A : Type u} [Field K] [CommRing A]
     {X : Scheme.{u}} {E : ι → X.IdealSheafData}
     {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
     {k : Kind} {g : QHD.Lattice.Graph} {m : ℕ}
@@ -51,7 +51,7 @@ namespace LineFrameGeometry
 
 variable {D : TangentCharts C E M V} (G : LineFrameGeometry D H)
 
-def toDifferential : DifferentialGeometry D H := by
+def toDifferential [NeZero (2 : K)] : DifferentialGeometry D H := by
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
   exact {
@@ -71,7 +71,8 @@ def ofDifferential (J : DifferentialGeometry D H) : LineFrameGeometry D H where
   charts := J.charts
   cover := ScalarCover.forget J.frames
 
-theorem exists_iff (D : TangentCharts C E M V) (H : Type w) [Field H] [Algebra K H] :
+theorem exists_iff [NeZero (2 : K)]
+    (D : TangentCharts C E M V) (H : Type w) [Field H] [Algebra K H] :
     Nonempty (LineFrameGeometry D H) ↔ Nonempty (DifferentialGeometry D H) := by
   constructor
   · rintro ⟨G⟩
@@ -91,14 +92,15 @@ abbrev logSheaf : X.Modules :=
   letI : Algebra K Γ(X,V.over) := sectionAlgebra (algebraMap K A) f V.over
   (D.ambient.equations G.snc).presentation.logSheaf
 
-theorem bound [IsLocalRing A] (r : ExceptionalFamily f E)
+theorem bound [Algebra ℚ K] [CharZero K] [IsLocalRing A] (r : ExceptionalFamily f E)
     (b : Built k g m) (a : MatrixRealization g k.finalWeight M) :
     (hDim (algebraMap K A) f 1 G.logSheaf : ℤ) + M.matrixFramingSum ≤ 0 :=
   G.toDifferential.bound r b a
 
 end LineFrameGeometry
 
-variable {B R : Type u} [CommRing B] [CommRing R] [IsDomain R]
+variable [Algebra ℚ K] [CharZero K]
+    {B R : Type u} [CommRing B] [CommRing R] [IsDomain R]
     [Algebra K B] [Algebra R B] [Module.Flat R B]
     [IsNoetherianRing B] [Algebra.EssFiniteType K B]
     {π : B →ₐ[K] A} {t : B} [IsLocalRing A]

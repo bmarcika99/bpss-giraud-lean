@@ -24,7 +24,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {E : ι → X.IdealSheafData}
     {O S L : X.Modules} {W : ICycle ι}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+    {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U U' : X.affineOpens}
     {i j : ι} {M : Intersection ι}
 
@@ -32,7 +32,7 @@ attribute [local instance] normalSum_qc
 
 namespace FieldCharts
 
-variable [CharZero K] {T : X.Modules} {Y : ι → EmbeddedLine ρ f} {d : PowerData K H M}
+variable {T : X.Modules} {Y : ι → EmbeddedLine ρ f} {d : PowerData K H M}
     {B : ParameterAtlas d} {V : Cover X} [Algebra K Γ(X,V.U)] [Algebra K Γ(X,V.V)]
     {D : NormalEquations Y M T V} [T.IsQuasicoherent] {z : RCycle ι}
     {t : ComponentSequences E O D.presentation.logSheaf L}

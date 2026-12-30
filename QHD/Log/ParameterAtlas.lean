@@ -20,16 +20,25 @@ structure PowerData (K H : Type*) [Field K] [Field H] [Algebra K H]
   extra : ℕ
   value : H
   nonzero : value ≠ 0
+  hn : (M.logPower extra : H) ≠ 0
 
-variable {K H : Type*} [Field K] [Field H] [Algebra K H] [CharZero K]
+variable {K H : Type*} [Field K] [Field H] [Algebra K H]
 
-theorem PowerData.hn (d : PowerData K H M) : (M.logPower d.extra : H) ≠ 0 := by
+/-- The denominator-clearing power is invertible in any extension field
+if it is invertible in the coefficient field. -/
+theorem power_ne_zero_of_base (extra : ℕ) (h : (M.logPower extra : K) ≠ 0) :
+    (M.logPower extra : H) ≠ 0 := by
   intro e
-  have h : (M.logPower d.extra : K) = 0 := by
-    apply (algebraMap K H).injective
-    rw [map_natCast,map_zero]
-    exact e
-  exact (Nat.cast_ne_zero.mpr (M.logPower_pos d.extra).ne') h
+  apply h
+  apply (algebraMap K H).injective
+  rw [map_natCast,map_zero]
+  exact e
+
+/-- The previous characteristic-zero constructor needs no extra input. -/
+theorem power_ne_zero_of_charZero [CharZero K] (extra : ℕ) :
+    (M.logPower extra : H) ≠ 0 :=
+  power_ne_zero_of_base (K := K) (M := M) extra
+    (Nat.cast_ne_zero.mpr (M.logPower_pos extra).ne')
 
 abbrev PowerData.plane (d : PowerData K H M) :=
   d.coordinates.plane (M.logPower d.extra) d.hn d.value d.nonzero
@@ -42,7 +51,7 @@ structure ParameterAtlas (d : PowerData K H M) where
   other : Set (Parameters K H)
   regular : ∀ b ∈ other, b.ResidualUnit d.plane (b.basis.jac d.plane) 1 0
 
-variable [Algebra ℚ K] {d : PowerData K H M}
+variable {d : PowerData K H M}
 
 def ParameterAtlas.atlas (D : ParameterAtlas d) :
     Atlas d.plane (logClass M.canonicalCycle) where
@@ -57,5 +66,6 @@ def ParameterAtlas.atlas (D : ParameterAtlas d) :
 
 end QHD.Log
 
-#print axioms QHD.Log.PowerData.hn
+#print axioms QHD.Log.power_ne_zero_of_base
+#print axioms QHD.Log.power_ne_zero_of_charZero
 #print axioms QHD.Log.ParameterAtlas.atlas

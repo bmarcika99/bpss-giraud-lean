@@ -35,7 +35,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
 open QHD.Log.Pluri QHD.Log.Divisorial
 variable [IsProper f] [IsIntegral X] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
     {D : TangentCharts Y E M V}
-variable [Algebra ℚ K] [CharZero K] [Algebra K X.functionField]
+variable [NeZero (2 : K)] [Algebra K X.functionField]
 variable [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
     (resolutionOver ρ f).relativeDifferentials 2]
 
@@ -103,15 +103,18 @@ theorem read_order (h : Coefficients ρ f) (d : PowerData K X.functionField M)
 
 variable [IsLocalRing A] [IsNoetherianRing A]
 
-theorem exists_power (snc : D.transverse) (r : ExceptionalFamily f E)
+theorem exists_power_of_enoughScalars
+    (hK : QHD.GoodCharacteristic.EnoughScalars K (Fintype.card ι))
+    (snc : D.transverse) (r : ExceptionalFamily f E)
     (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
     (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f)
-    (c : Coordinates K X.functionField) (extra : ℕ) :
+    (c : Coordinates K X.functionField) (extra : ℕ)
+    (hp : (M.logPower extra : X.functionField) ≠ 0) :
     ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧
       d.coordinates = c ∧ d.extra = extra := by
   let T := correction M extra
-  obtain ⟨L,a,B,hL,b⟩ := corrected_line snc hd h c extra
-  obtain ⟨s,hs⟩ := global_generator snc r (numerical snc r rat) a hL h B (by
+  obtain ⟨L,a,B,hL,b⟩ := corrected_line_of_power_ne_zero snc hd h c extra hp
+  obtain ⟨s,hs⟩ := global_generator_of_enoughScalars hK snc r (numerical snc r rat) a hL h B (by
     intro P x
     obtain ⟨z,_,e⟩ := b P x
     exact ⟨_,e⟩)
@@ -130,7 +133,7 @@ theorem exists_power (snc : D.transverse) (r : ExceptionalFamily f E)
   have nz : v ≠ 0 := by
     obtain ⟨_,_,e⟩ := value (Piece.first D i₀) ⟨center D i₀,(first_centers D).mem i₀⟩
     exact e.left
-  let d : PowerData K X.functionField M := ⟨c,extra,v,nz⟩
+  let d : PowerData K X.functionField M := ⟨c,extra,v,nz,hp⟩
   refine ⟨d,⟨?_,?_⟩,rfl,rfl⟩
   · intro i
     obtain ⟨z,hz,ez⟩ := value (Piece.first D i) ⟨center D i,(first_centers D).mem i⟩
@@ -153,13 +156,52 @@ theorem exists_power (snc : D.transverse) (r : ExceptionalFamily f E)
 
 /-- Neither coordinates nor the rational section are geometric inputs.
 The exponent can be any of the positive denominator-clearing powers. -/
-theorem exists_divisor (snc : D.transverse) (r : ExceptionalFamily f E)
+theorem exists_divisor_of_enoughScalars
+    (hK : QHD.GoodCharacteristic.EnoughScalars K (Fintype.card ι))
+    (snc : D.transverse) (r : ExceptionalFamily f E)
     (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
-    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f) (extra : ℕ) :
+    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f) (extra : ℕ)
+    (hp : (M.logPower extra : X.functionField) ≠ 0) :
     ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧ d.extra = extra := by
   letI : Nonempty (firstOpen V).val := ⟨⟨center D i₀,(first_centers D).mem i₀⟩⟩
   obtain ⟨c⟩ := generic_coordinates h (firstOpen V)
-  obtain ⟨d,e,_,he⟩ := exists_power snc r rat i₀ hd h c extra
+  obtain ⟨d,e,_,he⟩ := exists_power_of_enoughScalars hK snc r rat i₀ hd h c extra hp
   exact ⟨d,e,he⟩
+
+theorem exists_power_of_power_ne_zero [Infinite K] (snc : D.transverse) (r : ExceptionalFamily f E)
+    (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
+    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f)
+    (c : Coordinates K X.functionField) (extra : ℕ)
+    (hp : (M.logPower extra : X.functionField) ≠ 0) :
+    ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧
+      d.coordinates = c ∧ d.extra = extra :=
+  exists_power_of_enoughScalars (QHD.GoodCharacteristic.enoughScalars_of_infinite _)
+    snc r rat i₀ hd h c extra hp
+
+theorem exists_divisor_of_power_ne_zero [Infinite K] (snc : D.transverse) (r : ExceptionalFamily f E)
+    (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
+    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f) (extra : ℕ)
+    (hp : (M.logPower extra : X.functionField) ≠ 0) :
+    ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧ d.extra = extra :=
+  exists_divisor_of_enoughScalars (QHD.GoodCharacteristic.enoughScalars_of_infinite _)
+    snc r rat i₀ hd h extra hp
+
+
+/-- Compatibility wrappers for the original characteristic-zero proof. -/
+theorem exists_power [CharZero K] (snc : D.transverse) (r : ExceptionalFamily f E)
+    (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
+    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f)
+    (c : Coordinates K X.functionField) (extra : ℕ) :
+    ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧
+      d.coordinates = c ∧ d.extra = extra :=
+  exists_power_of_power_ne_zero snc r rat i₀ hd h c extra
+    (power_ne_zero_of_charZero (K := K) (M := M) extra)
+
+theorem exists_divisor [CharZero K] (snc : D.transverse) (r : ExceptionalFamily f E)
+    (rat : Subsingleton (fieldH ρ f 1 (structureModule X))) (i₀ : ι)
+    (hd : ∀ i, M.entry i i ≤ -2) (h : Coefficients ρ f) (extra : ℕ) :
+    ∃ d : PowerData K X.functionField M, PowerDivisor D h d ∧ d.extra = extra :=
+  exists_divisor_of_power_ne_zero snc r rat i₀ hd h extra
+    (power_ne_zero_of_charZero (K := K) (M := M) extra)
 
 end QHD.StacksBridge.OpenCech.Pluri

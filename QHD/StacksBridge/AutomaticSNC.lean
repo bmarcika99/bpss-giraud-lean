@@ -37,7 +37,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
 
 attribute [local instance] normalSum_qc
 
-variable [IsIntegral X] [IsProper f] [CharZero K] [(structureModule X).IsCoherent]
+variable [IsIntegral X] [IsProper f] [NeZero (2 : K)] [(structureModule X).IsCoherent]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
       (resolutionOver ρ f).relativeDifferentials 2]
 

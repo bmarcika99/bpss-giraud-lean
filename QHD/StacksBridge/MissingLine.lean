@@ -78,7 +78,7 @@ end EmbeddedLine
 
 namespace OpenCech.RationalPair
 
-variable [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+variable {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U : X.affineOpens}
     [O.IsCoherent] {M : Intersection ι} {Y : ι → EmbeddedLine ρ f}
     {C : RationalPair ρ f E O S L atlas}

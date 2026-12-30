@@ -22,7 +22,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {E : ι → X.IdealSheafData}
     {O S L F : X.Modules} {W D : ICycle ι}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+    {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U : X.affineOpens}
     {V : Type w} [AddCommGroup V] [Module H V] [Module K V] {r : Rows P V}
     {i : ι}
@@ -105,7 +105,7 @@ variable [O.IsCoherent] [S.IsCoherent] [L.IsCoherent]
     {P' : Plane K H} {A' : Atlas P' (logClass z)}
     {C : RationalPair ρ f E O S L A'}
 
-theorem RationalPair.Pairs.images (p : C.Pairs) (v : ∀ k, C.Visible k) (o : C.Exhausts)
+theorem RationalPair.Pairs.images [Algebra ℚ K] (p : C.Pairs) (v : ∀ k, C.Visible k) (o : C.Exhausts)
     (hz : M.IsAnticanonical z)
     (det : ProjectiveLineRestrictions ρ f E M L (logDegree M))
     (triv : ProjectiveLineRestrictions ρ f E M O 0)

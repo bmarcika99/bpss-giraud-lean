@@ -28,7 +28,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {E : ι → X.IdealSheafData}
     {O S L : X.Modules} {W : ICycle ι}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+    {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U U' : X.affineOpens}
     {i j : ι} {M : Intersection ι}
 
@@ -115,7 +115,7 @@ structure AxisFunctions (B : FramedOpen ρ f E O S L atlas U)
   meets : ∀ i, B.ringData.places.meets i
   base : ∀ k, B.ringData.j (algebraMap K Γ(X,U.val) k) = algebraMap K H k
 
-variable [CharZero K] {T N : X.Modules} {Y : ι → EmbeddedLine ρ f}
+variable {T N : X.Modules} {Y : ι → EmbeddedLine ρ f}
     {d : PowerData K H M} {Z : ParameterAtlas d}
 
 def FramedOpen.EquationChart.patch

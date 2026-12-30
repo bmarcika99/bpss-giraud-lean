@@ -55,4 +55,36 @@ theorem exists_tangent_charts_cartier (r : ExceptionalFamily f E)
     (CodimOne.secondOpen V) hv
   exact ⟨Y',TangentCharts.exists_of_forest D' r o forest left right⟩
 
+omit [Infinite K] in
+theorem exists_line_opens_cartier_of_enoughScalars
+    (many : QHD.GoodCharacteristic.EnoughScalars K ((Fintype.card ι)^2+1))
+    (r : ExceptionalFamily f E) (D : CartierConfiguration Y E M)
+    (neg : ∀ i, M.entry i i ≤ -2) (conn : M.CutConnected) (rat : M.RationalNumerical)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1) :
+    ∃ (Y' : ι → EmbeddedLine ρ f) (V : Cover X),
+      CartierConfiguration Y' E M ∧ LineOpens Y' E V ∧ ContainsCrossings E V.V := by
+  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
+  obtain ⟨B,hb,_,c,d,ne,⟨P⟩⟩ := exists_trace_cover_of_enoughScalars many r D neg conn rat simple 0
+  obtain ⟨V,hl,hr,hu,hv⟩ := P.affine_cover r D hb
+  choose Y' hker h₀ h₁ using fun i => adapt_line (Y i) (ne i) (hl i) (hr i)
+  exact ⟨Y',V,change_parameters D Y' hker,⟨h₀,h₁,hu⟩,hv⟩
+
+omit [Infinite K] in
+theorem exists_tangent_charts_cartier_of_enoughScalars
+    (many : QHD.GoodCharacteristic.EnoughScalars K ((Fintype.card ι)^2+1))
+    (r : ExceptionalFamily f E) (D : CartierConfiguration Y E M)
+    (neg : ∀ i, M.entry i i ≤ -2) (conn : M.CutConnected) (rat : M.RationalNumerical)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1)
+    (forest : QHD.Algebra.LeafPeelable M.Adjacent) :
+    ∃ (Y' : ι → EmbeddedLine ρ f) (V : Cover X), Nonempty (TangentCharts Y' E M V) := by
+  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
+  obtain ⟨Y',V,D',o,hv⟩ := exists_line_opens_cartier_of_enoughScalars many r D neg conn rat simple
+  have left := IntrinsicIntersection.affine_intersections r D neg simple V
+    (CodimOne.firstOpen V) o.finite
+  have right := IntrinsicIntersection.affine_intersections r D neg simple V
+    (CodimOne.secondOpen V) hv
+  exact ⟨Y',TangentCharts.exists_of_forest D' r o forest left right⟩
+
 end QHD.StacksBridge

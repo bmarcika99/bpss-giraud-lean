@@ -17,7 +17,7 @@ open QHD.Numerical QHD.Geometry
 
 universe u v w
 variable {ι : Type v} [DecidableEq ι] {K R : Type u} [Field K] [CommRing R]
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {P : Plane K H} {a : RCycle ι} {A : Atlas P a} {U : Places A}
     {j : R →+* H} {i : ι}
 

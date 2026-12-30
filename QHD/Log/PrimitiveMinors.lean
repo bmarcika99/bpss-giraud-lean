@@ -23,7 +23,7 @@ variable {K R : Type u} [Field K] [CommRing R] [Algebra K R]
 def det (v w : Derivation K R R) (a b : R) : R :=
   v a * w b - w a * v b
 
-theorem primitive [CharZero K] [IsDomain R]
+theorem primitive [NeZero (2 : K)] [IsDomain R]
     [Module.Finite R (KaehlerDifferential K R)] [Module.Projective R (KaehlerDifferential K R)]
     (fr : letI := j.toAlgebra; IsFractionRing R H)
     (base : ∀ k, j (algebraMap K R k) = algebraMap K H k)

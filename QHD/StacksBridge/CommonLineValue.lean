@@ -26,7 +26,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {E : ι → X.IdealSheafData} {L : X.Modules} {U W : X.affineOpens}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {P : Plane K H} {a : RCycle ι} {atlas : Atlas P a}
     {D : AffineRingData E atlas U} {D' : AffineRingData E atlas W}
 

@@ -1,4 +1,5 @@
 import QHD.StacksBridge.GeneratingLocus
+import QHD.GoodCharacteristic.EnoughScalars
 
 /-! # Two generating opens with full prescribed line traces
 
@@ -96,6 +97,51 @@ theorem pencil_pair [Infinite K] (L : EmbeddedLine ρ f) {S : Set X} (hs : S.Fin
   obtain ⟨d,hd⟩ := (hf.insert c).exists_notMem
   exact ⟨c,d,fun e => hd (Or.inl e.symm),ok c hc,ok d (fun h => hd (Or.inr h))⟩
 
+/-- Finite scalar avoidance suffices for the two omitted points. -/
+theorem pencil_pair_of_enoughScalars {n : ℕ}
+    (many : QHD.GoodCharacteristic.EnoughScalars K (n+1))
+    (L : EmbeddedLine ρ f) {S : Set X} (hs : S.Finite)
+    (hcard : hs.toFinset.card ≤ n) :
+    ∃ c d : K, c ≠ d ∧
+      (∀ p : pLine K, L.j p ∈ S → p ∈ formOpen (pencil c)) ∧
+      (∀ p : pLine K, L.j p ∈ S → p ∈ formOpen (pencil d)) := by
+  classical
+  letI : IsClosedImmersion L.j := L.closed
+  let T := L.j ⁻¹' S
+  have ht : T.Finite := hs.preimage L.j.isClosedEmbedding.injective.injOn
+  letI : Fintype T := ht.fintype
+  letI : Fintype S := hs.fintype
+  let inclusion : T → S := fun p => ⟨L.j p.val,p.property⟩
+  have hinj : Function.Injective inclusion := by
+    intro p q he
+    apply Subtype.ext
+    exact L.j.isClosedEmbedding.injective (congrArg Subtype.val he)
+  have hT : Fintype.card T ≤ n := (Fintype.card_le_of_injective inclusion hinj).trans
+    (by simpa only [Set.Finite.card_toFinset] using hcard)
+  have one (p : T) : ∃ a : K, ∀ b : K, p.val ∉ formOpen (pencil b) → b = a := by
+    by_cases h : ∃ a : K, p.val ∉ formOpen (pencil a)
+    · obtain ⟨a,ha⟩ := h
+      refine ⟨a,fun b hb => ?_⟩
+      by_contra ne
+      exact (pencil_covers ne p.val).elim hb ha
+    · exact ⟨0,fun b hb => (h ⟨b,hb⟩).elim⟩
+  choose a ha using one
+  let bad : Finset K := Finset.univ.image a
+  have hbad : bad.card ≤ n := (Finset.card_image_le).trans
+    (by simpa only [Finset.card_univ] using hT)
+  have ok (c : K) (hc : c ∉ bad) (p : pLine K) (hp : L.j p ∈ S) :
+      p ∈ formOpen (pencil c) := by
+    by_contra hn
+    exact hc (Finset.mem_image.mpr ⟨⟨p,hp⟩,Finset.mem_univ _,(ha ⟨p,hp⟩ c hn).symm⟩)
+  obtain ⟨c,hc⟩ := many bad (by omega)
+  obtain ⟨d,hd⟩ := many (insert c bad) (by
+    have := Finset.card_insert_le c bad
+    omega)
+  refine ⟨c,d,?_,ok c hc,ok d (fun h => hd (Finset.mem_insert_of_mem h))⟩
+  intro he
+  subst d
+  exact hd (Finset.mem_insert_self c bad)
+
 /-- This records the actual sections, with no affineness assertion on X. -/
 structure TracePair (Y : ι → EmbeddedLine ρ f) (E : ι → X.IdealSheafData)
     (B : ICycle ι) (a b : ι → polyGrading K 1 1) where
@@ -158,6 +204,25 @@ theorem exists_trace_cover [Nonempty ι] [Infinite K] (r : ExceptionalFamily f E
         Nonempty (TracePair Y E B (fun i => pencil (c i)) (fun i => pencil (d i))) := by
   obtain ⟨B,hb,hd,ht⟩ := exists_trace_cycle M (uniformCycle ι 1) n
   choose c d ne hc hd' using fun i => pencil_pair (Y i) (r.finite_crossingLocus D neg)
+  exact ⟨B,hb,hd,c,d,ne,trace_pair r D neg conn rat hb
+    (fun i => by have := hd i; omega) ht _ _ hc hd' (fun i => pencil_covers (ne i))⟩
+
+/-- The finite-field version excludes only a graph-bounded number of
+pencil parameters. Simple intersections supply the uniform point count. -/
+theorem exists_trace_cover_of_enoughScalars [Nonempty ι]
+    (many : QHD.GoodCharacteristic.EnoughScalars K ((Fintype.card ι)^2+1))
+    (r : ExceptionalFamily f E) (D : CartierConfiguration Y E M)
+    (neg : ∀ i, M.entry i i ≤ -2) (conn : M.CutConnected) (rat : M.RationalNumerical)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1) (n : ℕ) :
+    ∃ B : ICycle ι, 0 ≤ B ∧ (∀ i, (n : ℤ) < -M.irow B i) ∧
+      ∃ c d : ι → K, (∀ i, c i ≠ d i) ∧
+        Nonempty (TracePair Y E B (fun i => pencil (c i)) (fun i => pencil (d i))) := by
+  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
+  obtain ⟨B,hb,hd,ht⟩ := exists_trace_cycle M (uniformCycle ι 1) n
+  have hcard := IntrinsicIntersection.crossing_card_le r D neg simple
+  choose c d ne hc hd' using fun i => pencil_pair_of_enoughScalars many (Y i)
+    (r.finite_crossingLocus D neg) hcard
   exact ⟨B,hb,hd,c,d,ne,trace_pair r D neg conn rat hb
     (fun i => by have := hd i; omega) ht _ _ hc hd' (fun i => pencil_covers (ne i))⟩
 

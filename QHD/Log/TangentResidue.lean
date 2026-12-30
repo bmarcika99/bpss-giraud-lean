@@ -12,7 +12,7 @@ noncomputable section
 namespace QHD.Log
 open QHD.Numerical
 
-variable {ι : Type*} [DecidableEq ι] {K H : Type*} [Field K] [Algebra ℚ K]
+variable {ι : Type*} [DecidableEq ι] {K H : Type*} [Field K]
     [Field H] [Algebra K H] {P : Plane K H} {a : RCycle ι} {atlas : Atlas P a}
     {U : Places atlas} {W : ICycle ι} {g : ComponentPair H}
     {C : Chart P} {k : ℤ}

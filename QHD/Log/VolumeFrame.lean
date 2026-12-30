@@ -11,7 +11,7 @@ namespace QHD.Log.Places
 open QHD.Numerical QHD.Geometry
 
 universe u v w
-variable {ι : Type v} [DecidableEq ι] {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} [DecidableEq ι] {K : Type u} [Field K]
     {H : Type w} [Field H] [Algebra K H] {P : Plane K H} {a : RCycle ι}
     {A : Atlas P a} {U : Places A} {R : Type u} [CommRing R] {j : R →+* H}
     {M : Type u} [AddCommGroup M] [Module R M]

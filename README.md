@@ -16,7 +16,7 @@ $$
 h^1(V,\Theta_V(-\log E))+\sum_i(d_i-3)\leq 0.
 $$
 
-The formalization establishes the algebraic version of this inequality over arbitrary fields of characteristic zero, in the essentially finite-type local setting.
+The formalization establishes the algebraic version of this inequality in the essentially finite-type local setting, over arbitrary fields of characteristic zero and, more generally, fields of graph-dependent good characteristic.
 
 The main declaration is [`QHD.StacksBridge.abc_logarithmic_bound`](QHD/StacksBridge/ABCLogarithmicBound.lean).
 The companion theorem `abc_logarithmic_cohomology` establishes the finiteness of the relevant cohomology groups and the tangent cohomology identity
@@ -29,6 +29,17 @@ $$
 The proof follows the Giraud approach, combining intersection lattice computations, logarithmic connections, exceptional divisor geometry and coherent sheaf cohomology.
 
 This repository contains the algebraic cohomological core of the BPSS proof. 
+
+## Good characteristic
+
+The formalization also proves a good-characteristic extension of the same intrinsic bound:
+[`QHD.StacksBridge.abc_logarithmic_bound_goodCharacteristic`](QHD/StacksBridge/ABCGoodCharacteristic.lean).
+The geometric hypotheses and conclusion are unchanged; `[CharZero K]` is replaced by
+`M.GoodCharacteristic K`, the nonvanishing in the coefficient field of the graph-dependent integer `M.badCharacteristicInteger`.
+The integer is proved nonzero, and characteristic zero is automatically good. Thus, for each fixed graph, the bound holds in all but finitely many prime characteristics, including over finite fields of good characteristic.
+The certificate controls the required denominators, matrix determinants, finitely many residues on a bounded exceptional thickening, and the number of available scalars for the geometric charts.
+
+The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about complex Milnor fibres.
 
 ## Application to rational homology disk smoothings
 
@@ -57,13 +68,16 @@ With Elan installed, run:
 git clone https://github.com/bmarcika99/bpss-giraud-lean.git
 cd bpss-giraud-lean
 
-lake build --log-level=error QHD.StacksBridge.ABCLogarithmicBound
+lake build --log-level=error \
+  QHD.StacksBridge.ABCGoodCharacteristic \
+  QHD.StacksBridge.ABCLogarithmicBound
 lake env lean QHD/BPSSCoreAxiomAudit.lean
+lake env lean QHD/GoodCharacteristicFinalAxiomAudit.lean
 ```
 
 The project uses Lean `v4.37.0-rc1`.
 
-The axiom audit checks the transitive dependencies of 16 key declarations, including both main theorems. All depend exclusively on the standard Lean axioms:
+The two axiom audits check the original 16 key declarations and the 25 good-characteristic declarations (including the intrinsic theorem and its characteristic-zero specialization). Both reject any dependency other than the standard Lean axioms:
 
 - `propext`
 - `Classical.choice`

@@ -26,7 +26,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {T L : X.Modules} {V : Cover X}
-    [Algebra ℚ K] [CharZero K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {d : PowerData K H M} {B : ParameterAtlas d}
     [Algebra K Γ(X,V.U)] [Algebra K Γ(X,V.V)] [Algebra K Γ(X,V.over)]
     [(structureModule X).IsCoherent] [T.IsQuasicoherent]

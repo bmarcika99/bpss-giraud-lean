@@ -16,7 +16,7 @@ noncomputable section
 namespace QHD.Log
 open QHD.Numerical QHD.Numerical.Intersection
 
-variable {ι K F : Type*} [Field K] [Field F] [Algebra K F] [Algebra ℚ K]
+variable {ι K F : Type*} [Field K] [Field F] [Algebra K F]
 
 /-- The order on the nth power of the local frame is -n aᵢ.
 All twists use this same rational trivialization. The determinant
@@ -32,7 +32,16 @@ structure Atlas (P : Plane K F) (a : RCycle ι) where
 
 variable {P : Plane K F} {a : RCycle ι} {A : Atlas P a} {B : ICycle ι}
 
-theorem Atlas.weight (A : Atlas P a) (B : ICycle ι) (i : ι) :
+/-- The normal coefficient in the actual field, defined even in positive
+characteristic. The rational Chern class is not cast into K. -/
+def Atlas.weightScalar (A : Atlas P a) (B : ICycle ι) (i : ι) : K :=
+  ((A.branch i).m : K) / (P.n : K) + (B i : K)
+
+theorem Atlas.weight_eq_map_weightScalar (A : Atlas P a) (B : ICycle ι) (i : ι) :
+    (A.branch i).toFrame.weight (B i) = algebraMap K F (A.weightScalar B i) := by
+  simp only [Atlas.weightScalar, Frame.weight, map_add, map_div₀, map_intCast, map_natCast]
+
+theorem Atlas.weight [Algebra ℚ K] (A : Atlas P a) (B : ICycle ι) (i : ι) :
     (A.branch i).toFrame.weight (B i) =
       algebraMap K F (algebraMap ℚ K (residue a B i)) := by
   have he := congrArg (fun q : ℚ => algebraMap K F (algebraMap ℚ K q)) (A.divisor i)
@@ -114,7 +123,7 @@ theorem Reduction.unit_ne {S₀ : Sections A 0 U W} (H : Reduction S₀ i r s j)
   rw [hw,A.det,map_zero,sub_zero] at hv
   exact A.proper i hv
 
-theorem Reduction.scalar (H : Reduction S i r s j)
+theorem Reduction.scalar [Algebra ℚ K] (H : Reduction S i r s j)
     (d : U →ₗ[K] W) (hd : ∀ x, S.two (d x) = P.second (S.one x))
     (x : U) (y : Y) (hy : j y = r x) :
     s (d x) = algebraMap ℚ K (residue a B i) • y := by
@@ -135,7 +144,7 @@ theorem Reduction.scalar (H : Reduction S i r s j)
 
 /-- Surjectivity of the normal inclusion on H⁰ is used only here.
 In the geometric application it follows from the negative tangent degree. -/
-theorem Reduction.square (H : Reduction S i r s j) (hj : Function.Bijective j) :
+theorem Reduction.square [Algebra ℚ K] (H : Reduction S i r s j) (hj : Function.Bijective j) :
     ∃ (d : U →ₗ[K] W) (v : V →ₗ[K] Y),
       (∀ x, v (r x) = s (d x)) ∧
       ∀ y, v (j y) = algebraMap ℚ K (residue a B i) • y := by
@@ -145,6 +154,41 @@ theorem Reduction.square (H : Reduction S i r s j) (hj : Function.Bijective j) :
   refine ⟨d,c • e.symm.toLinearMap,?_,?_⟩
   · intro x
     exact (H.scalar d hd x (e.symm (r x)) (e.apply_symm_apply _)).symm
+  · intro y
+    change c • e.symm (e y) = c • y
+    rw [e.symm_apply_apply]
+
+/-- The same restriction comparison with the actual coefficient-field
+residue. It remains meaningful when no map from Q to K exists. -/
+theorem Reduction.scalar_over (H : Reduction S i r s j)
+    (d : U →ₗ[K] W) (hd : ∀ x, S.two (d x) = P.second (S.one x))
+    (x : U) (y : Y) (hy : j y = r x) :
+    s (d x) = A.weightScalar B i • y := by
+  obtain ⟨hz,hb⟩ := H.normal x y hy
+  let C := (A.branch i).chart
+  have hh := (A.branch i).adapted.residue (B i) (S.one x) (S.exceptional x i) hz
+  have hc := hb.mul (C.weight_mem (B i))
+  have h := hh.add hc
+  change C.vanishes (C.top (B i) (P.second (S.one x)) -
+    C.toFrame.weight (B i) * C.right (B i) (S.one x) +
+    (C.right (B i) (S.one x) - H.value y) * C.toFrame.weight (B i)) at h
+  have hw : C.toFrame.weight (B i) =
+      algebraMap K F (A.weightScalar B i) := A.weight_eq_map_weightScalar B i
+  rw [mul_comm (_ - _) _,mul_sub,sub_add_sub_cancel,hw] at h
+  apply (H.top _ _).mp
+  rw [hd,map_smul,Algebra.smul_def]
+  exact h
+
+theorem Reduction.square_over (H : Reduction S i r s j) (hj : Function.Bijective j) :
+    ∃ (d : U →ₗ[K] W) (v : V →ₗ[K] Y),
+      (∀ x, v (r x) = s (d x)) ∧
+      ∀ y, v (j y) = A.weightScalar B i • y := by
+  obtain ⟨d,hd⟩ := S.differential
+  let e := LinearEquiv.ofBijective j hj
+  let c := A.weightScalar B i
+  refine ⟨d,c • e.symm.toLinearMap,?_,?_⟩
+  · intro x
+    exact (H.scalar_over d hd x (e.symm (r x)) (e.apply_symm_apply _)).symm
   · intro y
     change c • e.symm (e y) = c • y
     rw [e.symm_apply_apply]

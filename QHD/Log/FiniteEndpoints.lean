@@ -43,6 +43,47 @@ private theorem affine_normal {p q : Polynomial K}
     rw [coeff_C_of_ne_zero (by omega), coeff_C_of_ne_zero (by omega)]
     exact (add_zero (0 : K)).symm
 
+/-- The actual polynomial reading gives endpoint transport over every field.
+The degree bounds, rather than equality of polynomial functions on the
+rational points, give injectivity. -/
+theorem chain_endpoints (D : PolynomialField n 0 e) (he : e ≤ 0) {a b : K}
+    (hab : a ≠ b) (ha : ∀ x, (D.A x).eval a = 0)
+    (hb : ∀ x, (D.A x).eval b = 0) :
+    Function.Injective (D.fibre a) ∧ ∀ x,
+      D.fibre b x = ((D.fibre a x).1 + ((-e).toNat : K) * (D.fibre a x).2,
+        -(D.fibre a x).2) := by
+  have shapes (x : V) := two_roots hab (D.overlap x).regularity.1 (ha x) (hb x)
+  have normals (x : V) := affine_normal (D.overlap x)
+  have da (x : V) : (D.A x).derivative.eval a = (D.A x).coeff 2 * (a-b) := by
+    conv => lhs; rw [shapes x]
+    simp [derivative_mul]
+  have db (x : V) : (D.A x).derivative.eval b = (D.A x).coeff 2 * (b-a) := by
+    conv => lhs; rw [shapes x]
+    simp [derivative_mul]
+  have ev (x : V) (z : K) : (D.B x).eval z =
+      (D.B x).coeff 0 + z * ((e : K) * (D.A x).coeff 2) := by
+    conv => lhs; rw [normals x]
+    simp
+  have cast : ((-e).toNat : K) = -(e : K) := by
+    rw [← Int.cast_natCast,Int.toNat_of_nonneg (by omega),Int.cast_neg]
+  constructor
+  · intro x y hxy
+    have hz : D.fibre a (x-y) = 0 := by rw [map_sub,hxy,sub_self]
+    have hp : (D.A (x-y)).coeff 2 = 0 := by
+      have hd : (D.A (x-y)).coeff 2 * (a-b) = 0 := by
+        simpa only [fibre_apply,da,Prod.snd_zero] using congrArg Prod.snd hz
+      exact (mul_eq_zero.mp hd).resolve_right (sub_ne_zero.mpr hab)
+    have hq : (D.B (x-y)).coeff 0 = 0 := by
+      have hv : (D.B (x-y)).eval a = 0 := congrArg Prod.fst hz
+      simpa only [ev,hp,mul_zero,add_zero] using hv
+    apply sub_eq_zero.mp
+    apply D.faithful
+    · simpa only [hp,map_zero,zero_mul] using shapes (x-y)
+    · simpa only [hp,hq,mul_zero,map_zero,add_zero] using normals (x-y)
+  · intro x
+    rw [fibre_apply,fibre_apply,da,db,ev,ev,cast]
+    congr 1 <;> ring
+
 theorem chain (D : PolynomialField n 0 e) (he : e ≤ 0) {a b : K} (hab : a ≠ b)
     (ha : ∀ x, (D.A x).eval a = 0) (hb : ∀ x, (D.A x).eval b = 0) :
     ChainReading (-e).toNat (D.fibre a) (D.fibre b) := by

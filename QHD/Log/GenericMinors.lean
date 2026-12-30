@@ -97,12 +97,12 @@ theorem sum_one [IsDomain R] (fr : letI := j.toAlgebra; IsFractionRing R H)
     b.values.1.1,b.values.2.2,b.values.1.2,b.values.2.1]
   ring
 
-theorem half (K : Type u) (R : Type w) [Field K] [CharZero K] [CommRing R] [Algebra K R] :
+theorem half (K : Type u) (R : Type w) [Field K] [NeZero (2 : K)] [CommRing R] [Algebra K R] :
     ∃ h : R, h + h = 1 := by
   refine ⟨algebraMap K R (2 : K)⁻¹,?_⟩
-  rw [← map_add,← two_mul,mul_inv_cancel₀ (by norm_num : (2 : K) ≠ 0),map_one]
+  rw [← map_add,← two_mul,mul_inv_cancel₀ (NeZero.ne (2 : K)),map_one]
 
-theorem detect [CharZero K] [IsDomain R]
+theorem detect [NeZero (2 : K)] [IsDomain R]
     [Module.Finite R (KaehlerDifferential K R)] [Module.Projective R (KaehlerDifferential K R)]
     (fr : letI := j.toAlgebra; IsFractionRing R H)
     (base : ∀ k, j (algebraMap K R k) = algebraMap K H k) (b : Coordinates K H)

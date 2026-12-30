@@ -53,11 +53,13 @@ jobs:
       - name: Build BPSS theorem
         run: |
           lake build --log-level=error \
+            QHD.StacksBridge.ABCGoodCharacteristic \
             QHD.StacksBridge.ABCLogarithmicBound
 
       - name: Verify axiom dependencies
         run: |
           lake env lean QHD/BPSSCoreAxiomAudit.lean
+          lake env lean QHD/GoodCharacteristicFinalAxiomAudit.lean
 
       - name: Check pristine Stacks
         run: |

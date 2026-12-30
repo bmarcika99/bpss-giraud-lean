@@ -26,7 +26,7 @@ set_option synthInstance.maxHeartbeats 300000
 attribute [local instance] normalSum_qc CartierConfiguration.logLine_coherent
 
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
-    {K A : Type u} [Field K] [CommRing A] [Algebra ℚ K] [CharZero K]
+    {K A : Type u} [Field K] [CommRing A]
     {X : Scheme.{u}} {E : ι → X.IdealSheafData}
     {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
     {k : Kind} {g : QHD.Lattice.Graph} {m : ℕ}
@@ -98,7 +98,7 @@ theorem adjunction :
     frames := F
     ordinary := hF }⟩
 
-theorem bound [IsLocalRing A] (r : ExceptionalFamily f E)
+theorem bound [Algebra ℚ K] [CharZero K] [IsLocalRing A] (r : ExceptionalFamily f E)
     (b : Built k g m) (a : MatrixRealization g k.finalWeight M) :
     (hDim (algebraMap K A) f 1 G.logSheaf : ℤ) + M.matrixFramingSum ≤ 0 := by
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -114,6 +114,8 @@ theorem bound [IsLocalRing A] (r : ExceptionalFamily f E)
     (D.ambient.equations G.snc).log_coherent
   obtain ⟨J⟩ : Nonempty (NormalAdjunction D.ambient G.snc H) := G.adjunction
   exact J.bound r b a
+
+variable [Algebra ℚ K] [CharZero K]
 
 include G in
 theorem tangent_input :
@@ -134,7 +136,8 @@ theorem tangent_input :
 
 end DifferentialGeometry
 
-variable {B R : Type u} [CommRing B] [CommRing R] [IsDomain R]
+variable [Algebra ℚ K] [CharZero K]
+    {B R : Type u} [CommRing B] [CommRing R] [IsDomain R]
     [Algebra K B] [Algebra R B] [Module.Flat R B]
     [IsNoetherianRing B] [Algebra.EssFiniteType K B]
     {π : B →ₐ[K] A} {t : B} [IsLocalRing A]

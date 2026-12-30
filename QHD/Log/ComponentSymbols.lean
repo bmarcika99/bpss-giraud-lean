@@ -14,7 +14,7 @@ namespace QHD.Log.AffineFlags
 open QHD.Numerical QHD.Numerical.Intersection QHD.Geometry
 
 universe u v w
-variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K]
     {F : Type w} [Field F] [Algebra K F] {P : Plane K F}
     {a : RCycle ι} {W D : ICycle ι} {J : Type} {i : ι}
     {A : Atlas P a} (U : AffineFlags A W J)
@@ -101,7 +101,7 @@ theorem detectS (G : U.Coordinates D i) (h : 0 ≤ D) (x : U.S.space) (hx : x �
     have he : (G.s x).1 = 0 := congrArg Prod.fst hz
     exact ⟨hl.mp he j hj,(hr he).mp (congrArg Prod.snd hz) j hj⟩
 
-theorem weight_shift (A : Atlas P a) (W : ICycle ι) (i : ι) (hD : 0 ≤ D) :
+theorem weight_shift [Algebra ℚ K] (A : Atlas P a) (W : ICycle ι) (i : ι) (hD : 0 ≤ D) :
     (A.branch i).toFrame.weight (W i + D i) =
       algebraMap K F (algebraMap ℚ K (residue a W i + ((D i).toNat : ℚ))) := by
   have he : residue a (W+D) i = residue a W i + ((D i).toNat : ℚ) := by
@@ -112,7 +112,7 @@ theorem weight_shift (A : Atlas P a) (W : ICycle ι) (i : ι) (hD : 0 ≤ D) :
   rw [← he]
   exact A.weight (W+D) i
 
-def symbols (G : U.Coordinates D i) (h : 0 ≤ D) (d : U.Connection) :
+def symbols [Algebra ℚ K] (G : U.Coordinates D i) (h : 0 ≤ D) (d : U.Connection) :
     d.row.Symbols D i (algebraMap ℚ K (residue a W i + ((D i).toNat : ℚ))) where
   V := G.V
   l := ⟨G.l,G.ontoL,G.detectL h⟩
@@ -152,7 +152,7 @@ end Coordinates
 
 variable {U}
 
-theorem Connection.filtered (d : U.Connection)
+theorem Connection.filtered [Algebra ℚ K] (d : U.Connection)
     (hp : ∀ i, 0 < residue a W i)
     (localData : ∀ B i, 0 ≤ B → Nonempty (U.Coordinates B i)) (h : 0 ≤ D) :
     NormalFiltration (residue a W) (d.row.row h) := by

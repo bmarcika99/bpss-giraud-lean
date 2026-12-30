@@ -80,7 +80,7 @@ theorem normal_coefficients (hc : M.CutConnected) (nodes : TwoNodes M)
   exact normal_shape (marks_pos hc nodes i.val) (weight_le hz simple i)
     (D.tangentRegular i (D.part i x)) (D.normalRegular i (D.part i x))
 
-theorem matching [Algebra ℚ K] (x : zeroSections ρ f E M z S) {i : ι} (hi : i ∈ interiorVertices M z)
+theorem matching (x : zeroSections ρ f E M z S) {i : ι} (hi : i ∈ interiorVertices M z)
     (j : ι) (e : M.Adjacent i j) :
     (D.across i x).eval (D.mark i j) =
       if j ∈ interiorVertices M z then D.frameRatio i j *
@@ -108,7 +108,7 @@ namespace ForestMarks
 
 variable (D : ForestMarks ρ f M z t C)
 
-def coordinates [Algebra ℚ K] (hz : M.IsAnticanonical z)
+def coordinates (hz : M.IsAnticanonical z)
     (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1)
     (hc : M.CutConnected) (nodes : TwoNodes M) :
     ZeroCoordinates M z K (zeroSections ρ f E M z S) where
@@ -130,7 +130,7 @@ end ForestMarks
 namespace OpenCech.RationalPair
 
 universe w
-variable [O.IsCoherent] [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H]
+variable [O.IsCoherent] {H : Type w} [Field H] [Algebra K H]
     {P : Plane K H} {a : RCycle ι} {atlas : Atlas P a}
     (B : OpenCech.RationalPair ρ f E O S L atlas)
 

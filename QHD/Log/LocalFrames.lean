@@ -11,7 +11,7 @@ namespace QHD.Log
 open QHD.Numerical
 
 universe u v w
-variable {ι : Type v} [DecidableEq ι] {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} [DecidableEq ι] {K : Type u} [Field K]
     {H : Type w} [Field H] [Algebra K H] {P : Plane K H} {a : RCycle ι}
     {V : Type w} [AddCommGroup V] [Module H V]
 

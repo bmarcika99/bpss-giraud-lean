@@ -89,9 +89,11 @@ theorem pair_nonvanishing [F.IsQuasicoherent] [(structureModule X).IsQuasicohere
   exact mem.2
 
 variable [IsProper f] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
-    {D : TangentCharts Y E M V} [IsLocalRing A] [IsNoetherianRing A] [Infinite K]
+    {D : TangentCharts Y E M V} [IsLocalRing A] [IsNoetherianRing A]
 
-theorem global_generator (snc : D.transverse) (r : ExceptionalFamily f E)
+theorem global_generator_of_enoughScalars
+    (hK : QHD.GoodCharacteristic.EnoughScalars K (Fintype.card ι))
+    (snc : D.transverse) (r : ExceptionalFamily f E)
     (hr : M.RationalNumerical) (a : InvertibleLine F) (hd : ZeroDegree Y a)
     (h : Coefficients ρ f) (B : Model E V F)
     (reg : ∀ P : Piece E V, ∀ x : P.face.val, ∃ z, HasValue h B P x z) :
@@ -108,8 +110,8 @@ theorem global_generator (snc : D.transverse) (r : ExceptionalFamily f E)
   letI := qc a
   letI := qc (unit_inv X)
   have o := twists snc (unit_inv X) (unit_degree Y)
-  obtain ⟨s,hs⟩ := exists_generator r hr o (twists snc a hd)
-  obtain ⟨t,ht⟩ := exists_generator r hr o (twists snc j dj)
+  obtain ⟨s,hs⟩ := exists_generator_of_enoughScalars hK r hr o (twists snc a hd)
+  obtain ⟨t,ht⟩ := exists_generator_of_enoughScalars hK r hr o (twists snc j dj)
   let c : Γ(X,⊤) := LinePairing.pair a e ⊤ t s
   have top : X.basicOpen c = ⊤ := by
     apply eq_top_of_contains_closed_fibre f
@@ -136,5 +138,14 @@ theorem global_generator (snc : D.transverse) (r : ExceptionalFamily f E)
     rw [X.basicOpen_res,top]
     exact ⟨x.property,trivial⟩
   exact (P.face.property.mem_basicOpen_iff_notMem_primeIdealOf x _).mp mem
+
+theorem global_generator [Infinite K] (snc : D.transverse) (r : ExceptionalFamily f E)
+    (hr : M.RationalNumerical) (a : InvertibleLine F) (hd : ZeroDegree Y a)
+    (h : Coefficients ρ f) (B : Model E V F)
+    (reg : ∀ P : Piece E V, ∀ x : P.face.val, ∃ z, HasValue h B P x z) :
+    ∃ s : Γ(F,⊤), ∀ P : Piece E V, ∀ x : P.face.val, ∀ z, HasValue h B P x z →
+      SameOrder (ring h x.val) ((B.v P).val (res F le_top s)) z :=
+  global_generator_of_enoughScalars (QHD.GoodCharacteristic.enoughScalars_of_infinite _)
+    snc r hr a hd h B reg
 
 end QHD.StacksBridge.OpenCech.Pluri

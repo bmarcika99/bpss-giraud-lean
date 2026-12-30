@@ -123,7 +123,7 @@ theorem parameters (v w : Derivation K R R) (a b : R) (h : det v w a b ∉ p) :
     rw [gE]
     exact A.preserves E re z hz
 
-variable [CharZero K] [p.IsPrime] [Module.Finite R (KaehlerDifferential K R)]
+variable [NeZero (2 : K)] [p.IsPrime] [Module.Finite R (KaehlerDifferential K R)]
     [Module.Projective R (KaehlerDifferential K R)]
 
 include A fr base c in

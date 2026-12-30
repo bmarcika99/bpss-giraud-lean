@@ -68,7 +68,7 @@ theorem localValues {P : Plane K H} (C : Chart P) (h : C.R = S) :
 
 end AtPrime
 
-variable {ι : Type v} [DecidableEq ι] [Algebra ℚ K] {P : Plane K H}
+variable {ι : Type v} [DecidableEq ι] {P : Plane K H}
     {a : RCycle ι} {B : Atlas P a} {U : Places B}
 
 def cartier (i : ι) (I : Ideal R) (x : R) (eq : ∀ t, t ∈ I ↔ x ∣ t) (nx : j x ≠ 0)

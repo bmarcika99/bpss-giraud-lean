@@ -29,7 +29,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {L : X.Modules} {U W : X.affineOpens} {V : Cover X}
-    [Algebra ℚ K] [CharZero K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {d : PowerData K H M} {B : ParameterAtlas d}
 
 structure ScalarChart (ρ : K →+* A) (f : X ⟶ Spec (.of A))
@@ -96,7 +96,7 @@ def Represents (c : AffineFrame ρ f R.ringData L (Rows.line d.plane)) : Prop :=
 variable [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
     (resolutionOver ρ f).relativeDifferentials 2]
 
-theorem exists_frame [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
+theorem exists_frame [NeZero (2 : K)] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
     (G : ∀ i, ComponentEquation E i U) :
     ∃ c : AffineFrame ρ f R.ringData L (Rows.line d.plane), R.Represents inv ev c := by
   letI : Algebra K Γ(X,U.val) := sectionAlgebra ρ f U.val
@@ -124,7 +124,7 @@ theorem exists_frame [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
   rw [hg]
   exact hm s a b
 
-theorem compatible (S : ScalarChart ρ f E B W) (h : W.val ≤ U.val)
+theorem compatible [NeZero (2 : K)] (S : ScalarChart ρ f E B W) (h : W.val ≤ U.val)
     (ring : ∀ z, S.ringData.j (X.presheaf.map (homOfLE h).op z) = R.ringData.j z)
     {c : AffineFrame ρ f R.ringData L (Rows.line d.plane)}
     {c' : AffineFrame ρ f S.ringData L (Rows.line d.plane)}

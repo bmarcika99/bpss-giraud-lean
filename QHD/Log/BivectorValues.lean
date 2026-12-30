@@ -22,7 +22,7 @@ variable {K R : Type u} [Field K] [CommRing R] {H : Type w} [Field H] [Algebra K
 
 open QHD.Log.Volume
 
-variable [Algebra K R] [CharZero K] [IsDomain R]
+variable [Algebra K R] [NeZero (2 : K)] [IsDomain R]
     [Module.Finite R (KaehlerDifferential K R)] [Module.Projective R (KaehlerDifferential K R)]
     (fr : letI := j.toAlgebra; IsFractionRing R H)
     (base : ∀ k, j (algebraMap K R k) = algebraMap K H k)
@@ -91,7 +91,6 @@ theorem wedgeDual_apply (v w : Derivation K R R) (a b : R) :
   simp only [Derivation.liftKaehlerDifferential_comp_D,det]
 
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
-    [Algebra ℚ K]
 
 include fr base in
 theorem bivector_local [p.IsPrime] (loc : AtPrime j p S) (d : PowerData K H M)

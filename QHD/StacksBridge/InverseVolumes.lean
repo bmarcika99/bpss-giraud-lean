@@ -33,7 +33,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
 open QHD.Log.Pluri QHD.Log.Divisorial
 variable [IsProper f] [IsIntegral X] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
     {D : TangentCharts Y E M V}
-variable [Algebra ℚ K] [CharZero K] [Algebra K X.functionField]
+variable [NeZero (2 : K)] [Algebra K X.functionField]
 variable [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
     (resolutionOver ρ f).relativeDifferentials 2]
 

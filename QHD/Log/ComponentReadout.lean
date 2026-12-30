@@ -13,7 +13,7 @@ namespace QHD.Log.AffineFlags
 open QHD.Numerical QHD.Geometry
 
 universe u v w
-variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K]
     {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {W D : ICycle ι} {J : Type} {i : ι}
     {A : Atlas P a} {U : AffineFlags A W J}

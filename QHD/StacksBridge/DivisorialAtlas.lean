@@ -36,7 +36,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {V : Cover X} {U W : X.affineOpens}
-    [IsProper f] [IsIntegral X] [Algebra ℚ K] [CharZero K] [Algebra K X.functionField]
+    [IsProper f] [IsIntegral X] [Algebra K X.functionField]
     {d : PowerData K X.functionField M} {B : ParameterAtlas d}
 
 /-- In the fixed rational volume coordinate, the exponent at Eᵢ is
@@ -57,6 +57,7 @@ structure Centered (D : TangentCharts Y E M V) (h : Coefficients ρ f)
   chart : ∀ x : Ordinary E, ∃ C ∈ B.atlas.ordinary, C.R = ring h x.val
 
 variable (D : TangentCharts Y E M V) (h : Coefficients ρ f)
+variable [NeZero (2 : K)]
 variable [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
     (resolutionOver ρ f).relativeDifferentials 2]
 

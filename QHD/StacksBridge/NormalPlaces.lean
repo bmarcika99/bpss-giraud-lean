@@ -13,7 +13,7 @@ namespace QHD.StacksBridge
 open QHD.Numerical QHD.Log
 
 universe u v w
-variable {ι : Type v} {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} {K : Type u} [Field K]
     {H : Type w} [Field H] [Algebra K H] {P : Plane K H} {a : RCycle ι}
     {A : Atlas P a} {R : Type u} [CommRing R]
 

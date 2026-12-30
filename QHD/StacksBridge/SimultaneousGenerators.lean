@@ -1,4 +1,5 @@
 import QHD.StacksBridge.DegreeZeroLifting
+import QHD.GoodCharacteristic.EnoughScalars
 
 /-! # A single section generating on every exceptional curve -/
 
@@ -24,7 +25,9 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {V : Cover X} {U W : X.affineOpens} {F G L J : X.Modules}
 
-theorem avoid [Infinite K] {P : Type u} [AddCommGroup P] [Module K P]
+theorem avoid_of_enoughScalars
+    (hK : QHD.GoodCharacteristic.EnoughScalars K (Fintype.card ι))
+    {P : Type u} [AddCommGroup P] [Module K P]
     {T : ι → Type u} [∀ i, AddCommGroup (T i)] [∀ i, Module K (T i)]
     (p : ∀ i, P →ₗ[K] T i) (h : ∀ i, ∃ s, p i s ≠ 0) : ∃ s, ∀ i, p i s ≠ 0 := by
   classical
@@ -45,7 +48,10 @@ theorem avoid [Infinite K] {P : Type u} [AddCommGroup P] [Module K P]
         exact add_left_cancel (hb.trans ha.symm)
       · exact ⟨0,fun b _ hb => (he ⟨b,hb⟩).elim⟩
     choose a ha using ex
-    obtain ⟨b,hb⟩ := Infinite.exists_notMem_finset (Finset.univ.image a)
+    obtain ⟨b,hb⟩ := hK (Finset.univ.image a) (by
+      calc
+        _ ≤ (Finset.univ : Finset ι).card := Finset.card_image_le
+        _ = Fintype.card ι := Finset.card_univ)
     refine ⟨s + b • t,?_⟩
     intro j hj hz
     by_cases hn : p j t = 0
@@ -54,6 +60,11 @@ theorem avoid [Infinite K] {P : Type u} [AddCommGroup P] [Module K P]
       · rw [map_add,map_smul,hn,smul_zero,add_zero] at hz
         exact hs j hj hz
     · exact hb (Finset.mem_image.mpr ⟨j,Finset.mem_univ _,(ha j b hn hz).symm⟩)
+
+theorem avoid [Infinite K] {P : Type u} [AddCommGroup P] [Module K P]
+    {T : ι → Type u} [∀ i, AddCommGroup (T i)] [∀ i, Module K (T i)]
+    (p : ∀ i, P →ₗ[K] T i) (h : ∀ i, ∃ s, p i s ≠ 0) : ∃ s, ∀ i, p i s ≠ 0 :=
+  avoid_of_enoughScalars (QHD.GoodCharacteristic.enoughScalars_of_infinite _) p h
 
 def Generates (E : ι → X.IdealSheafData) (s : Γ(F,⊤)) : Prop :=
   ∀ (U : X.affineOpens) (i : ι) (g : ComponentEquation E i U) (v : Γ(F,U.val)),
@@ -117,13 +128,20 @@ theorem generates (o : ComponentTwists Y E M (structureModule X) 0)
   rw [← sectionsIso_res]
   exact step
 
-variable [IsLocalRing A] [IsNoetherianRing A] [Infinite K]
-theorem exists_generator [IsProper f] [IsIntegral X] [IsLocallyNoetherian X]
+variable [IsLocalRing A] [IsNoetherianRing A]
+theorem exists_generator_of_enoughScalars [IsProper f] [IsIntegral X] [IsLocallyNoetherian X]
+    (hK : QHD.GoodCharacteristic.EnoughScalars K (Fintype.card ι))
     (r : ExceptionalFamily f E) (hr : M.RationalNumerical)
     (o : ComponentTwists Y E M (structureModule X) 0) (b : ComponentTwists Y E M F 0) :
     ∃ s : Γ(F,⊤), Generates E s := by
-  obtain ⟨s,hs⟩ := avoid (T := fun i => fieldH ρ f 0 (onComponent E F 0 i))
+  obtain ⟨s,hs⟩ := avoid_of_enoughScalars hK (T := fun i => fieldH ρ f 0 (onComponent E F 0 i))
     (fun i => restriction ρ f E F 0 (basisCycle i)) (lifted r hr b)
   exact ⟨_,generates o b s hs⟩
+
+theorem exists_generator [Infinite K] [IsProper f] [IsIntegral X] [IsLocallyNoetherian X]
+    (r : ExceptionalFamily f E) (hr : M.RationalNumerical)
+    (o : ComponentTwists Y E M (structureModule X) 0) (b : ComponentTwists Y E M F 0) :
+    ∃ s : Γ(F,⊤), Generates E s :=
+  exists_generator_of_enoughScalars (QHD.GoodCharacteristic.enoughScalars_of_infinite _) r hr o b
 
 end QHD.StacksBridge.OpenCech.Pluri

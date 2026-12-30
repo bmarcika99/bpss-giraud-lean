@@ -83,7 +83,7 @@ theorem normal_action (hd : C.top 0 1 = 1) (ad : C.Adapted)
 
 end Chart
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] [CharZero K] [Algebra ℚ K]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
     {M : QHD.Numerical.Intersection ι} {d : PowerData K H M}
 
 theorem ParameterAtlas.second_parameter (B : ParameterAtlas d) (i : ι) :

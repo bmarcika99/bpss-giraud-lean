@@ -101,6 +101,92 @@ private theorem reaches (hc : M.CutConnected) {x y : ι}
     | next w _ _ => exact .inr ⟨_,w⟩
   · exact .inr ⟨_,.next w e hj⟩
 
+/-! The characteristic-independent version records the two continuants
+of a walk between nodes. Only the final continuant is required to remain
+nonzero in the coefficient field. Intermediate continuants may vanish. -/
+
+/-- A nonbacktracking walk whose interior vertices have valency two.
+The two integer labels are successive continuants of the chain. -/
+inductive CoreChain (M : Intersection ι) (x : ι) : ι → ι → ℤ → ℤ → Prop where
+  | start {j} : CoreEdge M x j → CoreChain M x x j 0 1
+  | next {i j k p q} : CoreChain M x i j p q → CoreEdge M j k →
+      i ≠ k → M.valency j = 2 → CoreChain M x j k q (-M.entry j j * q - p)
+
+theorem CoreChain.edge {x i j p q} (w : CoreChain M x i j p q) : CoreEdge M i j := by
+  cases w with
+  | start e => exact e
+  | next _ e _ _ => exact e
+
+theorem CoreChain.positive {x i j p q} (w : CoreChain M x i j p q)
+    (hd : ∀ i, M.entry i i ≤ -2) : 0 ≤ p ∧ p < q := by
+  induction w with
+  | start e => exact ⟨le_rfl, by norm_num⟩
+  | @next i j k p q w e ne hj ih =>
+    have hq : 0 ≤ q := by omega
+    have hh := mul_le_mul_of_nonneg_right (show 2 ≤ -M.entry j j by
+      have := hd j
+      omega) hq
+    exact ⟨hq, by omega⟩
+
+private theorem chain_or_node {x i j} (w : WalkFrom M x i j) :
+    (∃ i' j' p q, CoreChain M x i' j' p q ∧ 3 ≤ M.valency j') ∨
+    (∃ p q, CoreChain M x i j p q) := by
+  induction w with
+  | start e => exact Or.inr ⟨0,1,.start e⟩
+  | @next i j k w e ne ih =>
+    rcases ih with h | ⟨p,q,c⟩
+    · exact Or.inl h
+    · by_cases hn : 3 ≤ M.valency j
+      · exact Or.inl ⟨i,j,p,q,c,hn⟩
+      · have hj := degree c.edge.symm
+        exact Or.inr ⟨q,_,.next c e ne (by omega)⟩
+
+/-- Existence of an integer continuant certificate uses only the graph.
+Stop the walk at its first node after the starting node. -/
+theorem exists_core_chain (M : Intersection ι) (hc : M.CutConnected)
+    (hd : ∀ i, M.entry i i ≤ -2) (hn : TwoNodes M) :
+    ∃ x i y p q, CoreChain M x i y p q ∧
+      3 ≤ M.valency x ∧ 3 ≤ M.valency y ∧ 0 < q := by
+  obtain ⟨x,y,hne,hx,hy⟩ := hn
+  have px : 0 < M.innerCycle x := by simp [Intersection.innerCycle, show 2 ≤ M.valency x by omega]
+  have py : 0 < M.innerCycle y := by simp [Intersection.innerCycle, show 2 ≤ M.valency y by omega]
+  obtain ⟨i,w⟩ := reaches hc px py hne
+  rcases chain_or_node w with ⟨i',j',p,q,c,hj⟩ | ⟨p,q,c⟩
+  · have hh := c.positive hd
+    exact ⟨x,i',j',p,q,c,hx,hj,by omega⟩
+  · have hh := c.positive hd
+    exact ⟨x,i,y,p,q,c,hx,hy,by omega⟩
+
+/-- Propagate the matching coefficients without dividing by any
+intermediate continuant. -/
+theorem CoreChain.coefficients (t : CoreMatching M a) (hc : M.CutConnected)
+    {x i j p q} (w : CoreChain M x i j p q) (hx : 3 ≤ M.valency x) :
+    ∃ c : K, (c = 0 → ∀ u v, CoreEdge M u v → a u v = 0) ∧
+      a j i = -(p : K) * c ∧ a i j = (q : K) * c := by
+  induction w with
+  | @start j e =>
+    have h := t.node x j e hx
+    exact ⟨a x j, fun hz => all_of_pair t hc e hz h, by simp [h], by simp⟩
+  | @next i j k p q w e ne hj ih =>
+    obtain ⟨c,hc',hu,hv⟩ := ih
+    obtain ⟨h₁,h₂⟩ := t.transfer j i k w.edge.symm e ne hj
+    refine ⟨c,hc',?_,?_⟩
+    · rw [h₂,hv,neg_mul]
+    · rw [h₁,hu,hv]
+      push_cast
+      ring
+
+/-- The initial core vanishing over any field in which the chosen
+connecting-chain continuant is nonzero. -/
+theorem CoreChain.vanish (t : CoreMatching M a) (hc : M.CutConnected)
+    {x i y p q} (w : CoreChain M x i y p q)
+    (hx : 3 ≤ M.valency x) (hy : 3 ≤ M.valency y) (hq : (q : K) ≠ 0) :
+    ∀ u v, CoreEdge M u v → a u v = 0 := by
+  obtain ⟨c,hc',_,he⟩ := CoreChain.coefficients t hc w hx
+  have hz := t.node y i w.edge.symm hy
+  rw [he] at hz
+  exact hc' ((mul_eq_zero.mp hz).resolve_left hq)
+
 /-- The positive integers p < q are carried in ℤ. No ordering of K is used. -/
 private theorem propagation [CharZero K] (t : CoreMatching M a)
     (hd : ∀ i, M.entry i i ≤ -2) {x : ι} (hx : 3 ≤ M.valency x)

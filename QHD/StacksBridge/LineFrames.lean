@@ -28,7 +28,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {L : X.Modules} {U W : X.affineOpens} {V : Cover X}
-    [Algebra ℚ K] [CharZero K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {d : PowerData K H M} {B : ParameterAtlas d}
     [IsProper f]
 
@@ -65,7 +65,7 @@ variable [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
       (resolutionOver ρ f).relativeDifferentials 2]
 
-theorem realize (R : ScalarCover D B) (inv : InvertibleLine (canonicalTwo (resolutionOver ρ f))) :
+theorem realize [NeZero (2 : K)] (R : ScalarCover D B) (inv : InvertibleLine (canonicalTwo (resolutionOver ρ f))) :
     Nonempty (ScalarFrames D (D.divisors.logLine inv) B) := by
   obtain ⟨ev⟩ := Reduced.pairing D.divisors inv
   obtain ⟨c,hc⟩ := R.left.exists_frame inv ev D.onU
@@ -97,7 +97,7 @@ theorem realize (R : ScalarCover D B) (inv : InvertibleLine (canonicalTwo (resol
     other := R.other
     ordinary := R.ordinary }⟩
 
-theorem frames_iff (D : TangentCharts Y E M V) (B : ParameterAtlas d)
+theorem frames_iff [NeZero (2 : K)] (D : TangentCharts Y E M V) (B : ParameterAtlas d)
     (inv : InvertibleLine (canonicalTwo (resolutionOver ρ f))) :
     Nonempty (ScalarFrames D (D.divisors.logLine inv) B) ↔ Nonempty (ScalarCover D B) := by
   constructor

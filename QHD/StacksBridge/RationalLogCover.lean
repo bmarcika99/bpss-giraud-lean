@@ -23,7 +23,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {E : ι → X.IdealSheafData}
     {O S L F : X.Modules} {W D : ICycle ι}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+    {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U : X.affineOpens}
     {V : Type w} [AddCommGroup V] [Module H V] [Module K V] {r : Rows P V}
     [O.IsCoherent] [S.IsCoherent] [L.IsCoherent]

@@ -66,7 +66,7 @@ def lineValue (i j : ZeroVertex M z) : branchSections ρ f E M z O i →ₗ[K] K
   (LinearMap.fst K K K).comp ((D.value i j).comp
     (fieldMap ρ f 0 (branchSequence t i).normal))
 
-theorem shared [Algebra ℚ K] (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
+theorem shared (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
     (e : M.Adjacent i.val j.val) :
     (D.value i j (D.part i x)).1 = (D.value j i (D.part j x)).2 :=
   (D.edge i j e).equal (Forest.match_read C (Forest.zero_reduced M z) x i j)
@@ -133,7 +133,7 @@ theorem reciprocal (i j : ι) : D.frameRatio i j * D.frameRatio j i = 1 := by
   unfold frameRatio
   field_simp
 
-theorem agree [Algebra ℚ K] (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
+theorem agree (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
     (e : M.Adjacent i.val j.val) :
     (D.across i.val x).eval (D.mark i.val j.val) =
       D.frameRatio i.val j.val * (D.along j.val x).derivative.eval (D.mark j.val i.val) := by
@@ -146,7 +146,7 @@ theorem agree [Algebra ℚ K] (x : zeroSections ρ f E M z S) (i j : ZeroVertex 
   rw [mul_comm]
   exact h
 
-theorem crossing [Algebra ℚ K] (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
+theorem crossing (x : zeroSections ρ f E M z S) (i j : ZeroVertex M z)
     (e : M.Adjacent i.val j.val) (w : branchSections ρ f E M z O i)
     (hw : fieldMap ρ f 0 (branchSequence t i).normal w = D.part i x)
     (hz : D.along j.val x = 0) : D.lineValue i j w = 0 := by

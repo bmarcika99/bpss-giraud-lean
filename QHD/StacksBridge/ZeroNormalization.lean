@@ -61,9 +61,8 @@ structure ZeroNormalization (t : ComponentSequences E O S L) (M : Intersection �
 variable {ρ f} {t : ComponentSequences E O S L}
   {Z : ZeroCoordinates M z K (zeroSections ρ f E M z S)}
 
-theorem ZeroNormalization.bound [Algebra ℚ K] (A₀ : ZeroNormalization ρ f t M z Z)
-    (simple : ∀ i j, M.Adjacent i j → M.entry i j = 1)
-    (forest : LeafPeelable M.Adjacent)
+theorem ZeroNormalization.bound_of_vanish (A₀ : ZeroNormalization ρ f t M z Z)
+    (vanishing : ∀ x i, Z.tangent x i = 0)
     [FiniteDimensional K (zeroSections ρ f E M z S)]
     [FiniteDimensional K (zeroSections ρ f E M z O)] :
     Module.finrank K (zeroSections ρ f E M z S) ≤ Module.finrank K (zeroSections ρ f E M z O) := by
@@ -73,7 +72,7 @@ theorem ZeroNormalization.bound [Algebra ℚ K] (A₀ : ZeroNormalization ρ f t
     LinearMap.pi (fun i => (fieldMap ρ f 0 (branchSequence t i).normal).comp (A₀.restrictO i))
   refine dim_le_of_matching a b (fun x y h => A₀.detect x y (fun i => congrFun h i)) ?_
   intro x
-  have vanish := Z.vanish simple forest x
+  have vanish := vanishing x
   have existsNormal : ∀ i : ZeroVertex M z, ∃ y,
       fieldMap ρ f 0 (branchSequence t i).normal y = A₀.restrictS i x := by
     intro i
@@ -93,6 +92,14 @@ theorem ZeroNormalization.bound [Algebra ℚ K] (A₀ : ZeroNormalization ρ f t
   change fieldMap ρ f 0 (branchSequence t i).normal (A₀.restrictO i w) = A₀.restrictS i x
   rw [hw]
   exact hy i
+
+theorem ZeroNormalization.bound [Algebra ℚ K] (A₀ : ZeroNormalization ρ f t M z Z)
+    (simple : ∀ i j, M.Adjacent i j → M.entry i j = 1)
+    (forest : LeafPeelable M.Adjacent)
+    [FiniteDimensional K (zeroSections ρ f E M z S)]
+    [FiniteDimensional K (zeroSections ρ f E M z O)] :
+    Module.finrank K (zeroSections ρ f E M z S) ≤ Module.finrank K (zeroSections ρ f E M z O) := by
+  exact A₀.bound_of_vanish (Z.vanish simple forest)
 
 end QHD.StacksBridge
 

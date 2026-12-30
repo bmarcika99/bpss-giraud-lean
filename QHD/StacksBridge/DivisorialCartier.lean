@@ -27,7 +27,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {V : Cover X} {U W : X.affineOpens}
-    [IsProper f] [IsIntegral X] [Algebra ℚ K] [CharZero K] [Algebra K X.functionField]
+    [IsProper f] [IsIntegral X] [Algebra K X.functionField]
     {d : PowerData K X.functionField M} {B : ParameterAtlas d}
 
 variable {D : TangentCharts Y E M V} {h : Coefficients ρ f}

@@ -15,7 +15,7 @@ namespace QHD.Log
 open QHD.Numerical QHD.Numerical.Intersection QHD.Geometry
 
 universe u v w
-variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K] [Algebra ℚ K]
+variable {ι : Type v} [Fintype ι] [DecidableEq ι] {K : Type u} [Field K]
     {F : Type w} [Field F] [Algebra K F] {P : Plane K F}
     {a : RCycle ι} {W : ICycle ι} {J : Type}
 

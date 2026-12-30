@@ -22,7 +22,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {K R T N S : Type u} [Field K] [CommRing R] [Algebra K R] [IsDomain R]
     [AddCommGroup T] [Module R T] [AddCommGroup N] [Module R N]
     [AddCommGroup S] [Module R S] {D : AffineNormal ι K R T N}
-    [Algebra ℚ K] [CharZero K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {j : R →+* H} {d : PowerData K H M} {B : ParameterAtlas d} {V : Places B.atlas}
 
 theorem divide_linear (f : S →ₗ[R] R) {a : R} (ha : a ≠ 0)

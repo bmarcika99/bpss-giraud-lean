@@ -1,1 +1,2 @@
 import QHD.StacksBridge.ABCLogarithmicBound
+import QHD.StacksBridge.ABCGoodCharacteristic

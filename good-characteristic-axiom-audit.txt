@@ -1,0 +1,31 @@
+@QHD.StacksBridge.abc_logarithmic_bound_goodCharacteristic : ∀ {ι : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {M : QHD.Numerical.Intersection ι} {K A : Type u_1} [inst_2 : Field K] [inst_3 : CommRing A]
+  [inst_4 : Algebra K A] [Algebra.EssFiniteType K A] [inst_6 : IsLocalRing A] {X : AlgebraicGeometry.Scheme}
+  {f : X ⟶ AlgebraicGeometry.Spec ↧A} {k : QHD.Lattice.Kind} {g : QHD.Lattice.Graph} {m : ℕ}
+  {C : ι → QHD.StacksBridge.EmbeddedLine (algebraMap K A) f},
+  M.GoodCharacteristic K →
+    QHD.Lattice.Built k g m →
+      ∀ (a : QHD.Lattice.MatrixRealization g k.finalWeight M),
+        AlgebraicGeometry.IsProjectiveMorphism f →
+          CategoryTheory.IsIso (f ∣_ QHD.StacksBridge.puncturedSpectrum A) →
+            QHD.StacksBridge.FullExceptionalDivisor C M →
+              QHD.Geometry.TwoNodes M →
+                Subsingleton ↑(QHD.StacksBridge.fieldH (algebraMap K A) f 1 (QHD.StacksBridge.structureModule X)) →
+                  ↑(QHD.StacksBridge.hDim (algebraMap K A) f 1
+                          (QHD.StacksBridge.LogTangent.logarithmicTangentSheaf
+                            (QHD.StacksBridge.resolutionOver (algebraMap K A) f) (QHD.StacksBridge.lineIdeals C))) +
+                      M.matrixFramingSum ≤
+                    0
+'QHD.GoodCharacteristic.enoughScalars_of_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.Numerical.Intersection.badCharacteristicInteger_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.Numerical.Intersection.certificate_of_goodCharacteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.Log.PolynomialField.chain_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.IntrinsicIntersection.crossing_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.LineFrameGeometry.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.abc_logarithmic_bound_goodCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.abc_logarithmic_bound_of_charZero_via_goodCharacteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Passed the axiom check for all 25 declarations.

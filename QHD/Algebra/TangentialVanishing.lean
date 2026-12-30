@@ -13,7 +13,7 @@ namespace QHD.Numerical.Intersection
 
 open QHD.Algebra
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [Field K]
 
 noncomputable def neighbors (M : Intersection ι) (i : ι) : Finset ι := by
   classical
@@ -109,9 +109,8 @@ theorem row_of_matching (M : Intersection ι) (s : Finset ι)
 in BPSS to vanishing of every tangential coefficient on the interior.
 The hypotheses are exactly the local polynomial description, not a
 pre-assumed linear system or nondegeneracy of a twisted matrix. -/
-theorem tangential_vanishing (M : Intersection ι) (s : Finset ι)
+theorem tangential_matching_rows (M : Intersection ι) (s : Finset ι)
     (simple : ∀ i j, M.Adjacent i j → M.entry i j = 1)
-    (forest : LeafPeelable M.Adjacent)
     (a γ : ι → ι → K) (B : ι → Polynomial K) (τ : ι → K)
     (distinct : ∀ i ∈ s, Set.InjOn (a i) (↑(M.neighbors i) : Set ι))
     (deg : ∀ i ∈ s, (B i).degree < ((M.neighbors i).card : WithBot ℕ))
@@ -120,7 +119,10 @@ theorem tangential_vanishing (M : Intersection ι) (s : Finset ι)
     (matchAt : ∀ i ∈ s, ∀ j, M.Adjacent i j →
         (B i).eval (a i j) = if j ∈ s then
           γ i j * ((nodePolynomial (M.neighbors j) (a j)).derivative.eval (a j i)) * τ j
-          else 0) : ∀ i ∈ s, τ i = 0 := by
+          else 0) : ∃ lam : ι → ι → K,
+      (∀ i ∈ s, lam i i = 1) ∧
+      (∀ i ∈ s, ∀ j ∈ s, M.Adjacent i j → lam i j * lam j i = 1) ∧
+      (∀ i ∈ s, (∑ j ∈ s, (M.entry i j : K) * lam i j * τ j) = 0) := by
   classical
   let p : ι → ι → K := fun i j => nodeProduct (M.neighbors i) (a i) j
   have hrecip : ∀ i ∈ s, ∀ j ∈ s, M.Adjacent i j →
@@ -139,8 +141,23 @@ theorem tangential_vanishing (M : Intersection ι) (s : Finset ι)
       have hm := matchAt i hi j hij
       rw [eval_derivative_nodePolynomial _ _ ((M.mem_neighbors j i).mpr (M.adjacent_symm hij))] at hm
       exact hm
-  exact M.principal_twisted_kernel s (matchingWeight p γ) τ
-    (fun i _ => matchingWeight_self p γ i) hrecip forest hrow
+  exact ⟨matchingWeight p γ, fun i _ => matchingWeight_self p γ i, hrecip, hrow⟩
+
+theorem tangential_vanishing [Algebra ℚ K] (M : Intersection ι) (s : Finset ι)
+    (simple : ∀ i j, M.Adjacent i j → M.entry i j = 1)
+    (forest : LeafPeelable M.Adjacent)
+    (a γ : ι → ι → K) (B : ι → Polynomial K) (τ : ι → K)
+    (distinct : ∀ i ∈ s, Set.InjOn (a i) (↑(M.neighbors i) : Set ι))
+    (deg : ∀ i ∈ s, (B i).degree < ((M.neighbors i).card : WithBot ℕ))
+    (lead : ∀ i ∈ s, (B i).coeff ((M.neighbors i).card - 1) = (M.entry i i : K) * τ i)
+    (recip : ∀ i ∈ s, ∀ j ∈ s, M.Adjacent i j → γ i j * γ j i = 1)
+    (matchAt : ∀ i ∈ s, ∀ j, M.Adjacent i j →
+        (B i).eval (a i j) = if j ∈ s then
+          γ i j * ((nodePolynomial (M.neighbors j) (a j)).derivative.eval (a j i)) * τ j
+          else 0) : ∀ i ∈ s, τ i = 0 := by
+  obtain ⟨lam,hdiag,hrecip,hrow⟩ := M.tangential_matching_rows s simple a γ B τ
+    distinct deg lead recip matchAt
+  exact M.principal_twisted_kernel s lam τ hdiag hrecip forest hrow
 
 end QHD.Numerical.Intersection
 

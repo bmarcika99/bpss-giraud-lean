@@ -50,7 +50,7 @@ theorem unit_of_span {S : Subalgebra K H} {a b : H} (ha : a ≠ 0) (hb : b ≠ 0
   rw [inv_div]
   exact ⟨ratio_mem hb h.le,ratio_mem ha h.ge⟩
 
-variable [Algebra ℚ K] [CharZero K] (d : PowerData K H M) (b : Parameters K H)
+variable (d : PowerData K H M) (b : Parameters K H)
 
 theorem canonical_generator :
     canonical d.coordinates b.ring = Submodule.span b.ring {(b.basis.jac d.plane)⁻¹} := by

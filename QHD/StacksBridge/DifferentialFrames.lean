@@ -32,7 +32,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)}
     {Y : ι → EmbeddedLine ρ f} {E : ι → X.IdealSheafData}
     {T S L N : X.Modules} {U W : X.affineOpens} {V : Cover X}
-    [Algebra ℚ K] [CharZero K] {H : Type w} [Field H] [Algebra K H]
+    {H : Type w} [Field H] [Algebra K H]
     {d : PowerData K H M} {B : ParameterAtlas d}
 
 structure ScalarFrames (D : TangentCharts Y E M V) [IsProper f] (L : X.Modules)

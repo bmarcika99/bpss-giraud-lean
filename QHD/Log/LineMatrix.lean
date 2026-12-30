@@ -20,7 +20,7 @@ set_option synthInstance.maxHeartbeats 200000
 variable {K R : Type u} [Field K] [CommRing R] [Algebra K R]
 variable {H : Type w} [Field H] [Algebra K H] {j : R →+* H}
 open QHD.Numerical
-variable {ι : Type v} [Fintype ι] [DecidableEq ι] [Algebra ℚ K] [CharZero K]
+variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {M : Intersection ι} {d : PowerData K H M} {B : ParameterAtlas d}
     {V : Places B.atlas} {x : ι → R}
 
@@ -42,7 +42,7 @@ namespace PrincipalData
 variable (P : PrincipalData B V j x)
 
 include P in
-theorem matrix [IsDomain R] [Module.Finite R (KaehlerDifferential K R)]
+theorem matrix [NeZero (2 : K)] [IsDomain R] [Module.Finite R (KaehlerDifferential K R)]
     [Module.Projective R (KaehlerDifferential K R)]
     (fr : letI := j.toAlgebra; IsFractionRing R H)
     (base : ∀ k, j (algebraMap K R k) = algebraMap K H k)

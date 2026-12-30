@@ -27,7 +27,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι]
     {K A : Type u} [Field K] [CommRing A] {X : Scheme.{u}}
     {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {E : ι → X.IdealSheafData}
     {O S L : X.Modules} {W : ICycle ι}
-    [Algebra ℚ K] {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
+    {H : Type w} [Field H] [Algebra K H] {P : Plane K H}
     {a : RCycle ι} {atlas : Atlas P a} {U U' : X.affineOpens}
     {i j : ι} {M : Intersection ι}
 
@@ -101,6 +101,12 @@ def coreCharts (o : ProjectiveLineRestrictions ρ f E M O 0) (h : D.CompatibleAt
       ((M.mem_neighbors i j).mpr hj) ((M.mem_neighbors i k).mpr hk) he)
     have he := neg i
     exact (D.core i).chain (by omega) diff (h.core_log i j hj) (h.core_log i k hk)
+  endpoints := by
+    intro i j k _ hj hk ne
+    have diff : D.mark i j ≠ D.mark i k := fun he => ne (D.distinct i
+      ((M.mem_neighbors i j).mpr hj) ((M.mem_neighbors i k).mpr hk) he)
+    have he := neg i
+    exact (D.core i).chain_endpoints (by omega) diff (h.core_log i j hj) (h.core_log i k hk)
   edge := h.core_edge
 
 include o l in

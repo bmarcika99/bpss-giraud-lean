@@ -34,7 +34,7 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
 open QHD.Log.Pluri QHD.Log.Divisorial
 variable [IsProper f] [IsIntegral X] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
     {D : TangentCharts Y E M V}
-variable [Algebra ℚ K] [CharZero K] [Algebra K X.functionField]
+variable [NeZero (2 : K)] [Algebra K X.functionField]
 variable [SheafOfModules.IsFiniteLocallyFreeOfRank.{u,u,u}
     (resolutionOver ρ f).relativeDifferentials 2]
 
@@ -114,19 +114,30 @@ theorem correction_row (M : Intersection ι) (extra : ℕ) (i : ι) :
   rw [castCycle_apply,correction_eq]
   ring
 
-theorem corrected_line (snc : D.transverse) (hd : ∀ i, M.entry i i ≤ -2)
-    (h : Coefficients ρ f) (c : Coordinates K X.functionField) (extra : ℕ) :
+theorem corrected_line_of_power_ne_zero (snc : D.transverse) (hd : ∀ i, M.entry i i ≤ -2)
+    (h : Coefficients ρ f) (c : Coordinates K X.functionField) (extra : ℕ)
+    (hp : (M.logPower extra : X.functionField) ≠ 0) :
     ∃ L : X.Modules, ∃ a : InvertibleLine L, ∃ B : Model E V L, ZeroDegree Y a ∧
       ∀ P : Piece E V, ∀ x : P.face.val, ∃ z, CanonicalAt h c x.val z ∧
         HasValue h B P x (z ^ M.logPower extra / P.j (generator P.eqn (correction M extra))) := by
   -- The change-of-basis formula uses only the ordered differentials.
   -- The coefficient 1 here fixes the reference volume and has no divisor condition.
-  obtain ⟨L,a,B,ha,v⟩ := power_model snc h ⟨c,extra,1,one_ne_zero⟩ _
+  obtain ⟨L,a,B,ha,v⟩ := power_model snc h ⟨c,extra,1,one_ne_zero,hp⟩ _
     (correction_effective hd extra) (M.logPower extra)
   refine ⟨L,a,B,?_,v⟩
   intro i
   rw [ha,map_add,map_nsmul,D.divisors.degree_cycleClass,correction_row,
     D.divisors.canonical_degree (Tangent.canonical_inv (resolutionOver ρ f)),nsmul_eq_mul]
   ring
+
+
+/-- Compatibility wrapper for the original characteristic-zero proof. -/
+theorem corrected_line [CharZero K] (snc : D.transverse) (hd : ∀ i, M.entry i i ≤ -2)
+    (h : Coefficients ρ f) (c : Coordinates K X.functionField) (extra : ℕ) :
+    ∃ L : X.Modules, ∃ a : InvertibleLine L, ∃ B : Model E V L, ZeroDegree Y a ∧
+      ∀ P : Piece E V, ∀ x : P.face.val, ∃ z, CanonicalAt h c x.val z ∧
+        HasValue h B P x (z ^ M.logPower extra / P.j (generator P.eqn (correction M extra))) :=
+  corrected_line_of_power_ne_zero snc hd h c extra
+    (power_ne_zero_of_charZero (K := K) (M := M) extra)
 
 end QHD.StacksBridge.OpenCech.Pluri

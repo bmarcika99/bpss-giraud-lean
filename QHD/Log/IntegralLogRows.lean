@@ -64,7 +64,7 @@ theorem log_of_product {x u z : H} (δ : Derivation K H H)
 
 end Chart
 
-variable [Algebra ℚ K] {A : Atlas P a} {U : Places A} {i : ι} {I : Ideal R}
+variable {A : Atlas P a} {U : Places A} {i : ι} {I : Ideal R}
 
 namespace Places.Cartier
 
@@ -142,7 +142,7 @@ theorem regular_branch (hd : C.top 0 1 = 1) (ad : C.Adapted) {w : H × H}
 
 end Chart
 
-variable [Fintype ι] [CharZero K] {M : Intersection ι}
+variable [Fintype ι] {M : Intersection ι}
     {d : PowerData K H M} {B : ParameterAtlas d} {V : Places B.atlas}
 
 theorem ParameterAtlas.regular_ordinary {C : Chart d.plane} (h : C ∈ B.atlas.ordinary)
