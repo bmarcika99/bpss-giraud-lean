@@ -1,4 +1,5 @@
 import QHD.Log.AffineNormal
+import Mathlib.RingTheory.Kaehler.Basic
 
 /-! # A finite family of functions and dual ordinary vector fields
 

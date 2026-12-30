@@ -1,5 +1,7 @@
 import QHD.Log.NormalResidue
 import QHD.Numerical.OrderedResidues
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 
 /-!
 # Divisorial regularity and the restriction square
@@ -52,6 +54,14 @@ theorem Atlas.weight [Algebra ℚ K] (A : Atlas P a) (B : ICycle ι) (i : ι) :
   have hn := P.hn
   field_simp
   <;> ring
+
+/-- The field-valued coefficient specializes to the rational residue when
+there is a rational algebra structure. -/
+theorem Atlas.weightScalar_eq_cast_residue [Algebra ℚ K]
+    (A : Atlas P a) (B : ICycle ι) (i : ι) :
+    A.weightScalar B i = algebraMap ℚ K (residue a B i) :=
+  (algebraMap K F).injective
+    ((A.weight_eq_map_weightScalar B i).symm.trans (A.weight B i))
 
 variable {U W V Y : Type*} [AddCommGroup U] [Module K U] [AddCommGroup W] [Module K W]
     [AddCommGroup V] [Module K V] [AddCommGroup Y] [Module K Y]
@@ -123,41 +133,6 @@ theorem Reduction.unit_ne {S₀ : Sections A 0 U W} (H : Reduction S₀ i r s j)
   rw [hw,A.det,map_zero,sub_zero] at hv
   exact A.proper i hv
 
-theorem Reduction.scalar [Algebra ℚ K] (H : Reduction S i r s j)
-    (d : U →ₗ[K] W) (hd : ∀ x, S.two (d x) = P.second (S.one x))
-    (x : U) (y : Y) (hy : j y = r x) :
-    s (d x) = algebraMap ℚ K (residue a B i) • y := by
-  obtain ⟨hz,hb⟩ := H.normal x y hy
-  let C := (A.branch i).chart
-  have hh := (A.branch i).adapted.residue (B i) (S.one x) (S.exceptional x i) hz
-  have hc := hb.mul (C.weight_mem (B i))
-  have h := hh.add hc
-  change C.vanishes (C.top (B i) (P.second (S.one x)) -
-    C.toFrame.weight (B i) * C.right (B i) (S.one x) +
-    (C.right (B i) (S.one x) - H.value y) * C.toFrame.weight (B i)) at h
-  have hw : C.toFrame.weight (B i) =
-      algebraMap K F (algebraMap ℚ K (residue a B i)) := A.weight B i
-  rw [mul_comm (_ - _) _,mul_sub,sub_add_sub_cancel,hw] at h
-  apply (H.top _ _).mp
-  rw [hd,map_smul,Algebra.smul_def]
-  exact h
-
-/-- Surjectivity of the normal inclusion on H⁰ is used only here.
-In the geometric application it follows from the negative tangent degree. -/
-theorem Reduction.square [Algebra ℚ K] (H : Reduction S i r s j) (hj : Function.Bijective j) :
-    ∃ (d : U →ₗ[K] W) (v : V →ₗ[K] Y),
-      (∀ x, v (r x) = s (d x)) ∧
-      ∀ y, v (j y) = algebraMap ℚ K (residue a B i) • y := by
-  obtain ⟨d,hd⟩ := S.differential
-  let e := LinearEquiv.ofBijective j hj
-  let c := algebraMap ℚ K (residue a B i)
-  refine ⟨d,c • e.symm.toLinearMap,?_,?_⟩
-  · intro x
-    exact (H.scalar d hd x (e.symm (r x)) (e.apply_symm_apply _)).symm
-  · intro y
-    change c • e.symm (e y) = c • y
-    rw [e.symm_apply_apply]
-
 /-- The same restriction comparison with the actual coefficient-field
 residue. It remains meaningful when no map from Q to K exists. -/
 theorem Reduction.scalar_over (H : Reduction S i r s j)
@@ -192,6 +167,20 @@ theorem Reduction.square_over (H : Reduction S i r s j) (hj : Function.Bijective
   · intro y
     change c • e.symm (e y) = c • y
     rw [e.symm_apply_apply]
+
+theorem Reduction.scalar [Algebra ℚ K] (H : Reduction S i r s j)
+    (d : U →ₗ[K] W) (hd : ∀ x, S.two (d x) = P.second (S.one x))
+    (x : U) (y : Y) (hy : j y = r x) :
+    s (d x) = algebraMap ℚ K (residue a B i) • y := by
+  simpa only [A.weightScalar_eq_cast_residue B i] using H.scalar_over d hd x y hy
+
+/-- Surjectivity of the normal inclusion on H⁰ is used only here.
+In the geometric application it follows from the negative tangent degree. -/
+theorem Reduction.square [Algebra ℚ K] (H : Reduction S i r s j) (hj : Function.Bijective j) :
+    ∃ (d : U →ₗ[K] W) (v : V →ₗ[K] Y),
+      (∀ x, v (r x) = s (d x)) ∧
+      ∀ y, v (j y) = algebraMap ℚ K (residue a B i) • y := by
+  simpa only [A.weightScalar_eq_cast_residue B i] using H.square_over hj
 
 end QHD.Log
 

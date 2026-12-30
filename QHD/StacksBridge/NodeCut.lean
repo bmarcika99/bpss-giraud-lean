@@ -1,5 +1,5 @@
 import QHD.StacksBridge.NonedgeSeparation
-import QHD.StacksBridge.CrossingValues
+import QHD.StacksBridge.CoreCrossingValues
 
 /-! Forgetting one factor of the j-th ideal on the i-th component.
 The two representatives have the same generic function. Their equality

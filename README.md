@@ -51,7 +51,23 @@ The geometric hypotheses and conclusion are unchanged; `[CharZero K]` is replace
 The integer is proved nonzero, and characteristic zero is automatically good. Thus, for each fixed graph, the bound holds in all but finitely many prime characteristics, including over finite fields of good characteristic.
 The certificate controls the required denominators, matrix determinants, finitely many residues on a bounded exceptional thickening, and the number of available scalars for the geometric charts.
 
+<<<<<<< HEAD
 The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about Milnor fibres.
+=======
+The companion theorem `abc_logarithmic_cohomology_goodCharacteristic` also establishes finiteness of both tangent cohomology groups and the tangent dimension formula. The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about complex Milnor fibres.
+
+## Application to rational homology disk smoothings
+
+Together with established results in the literature, the formalized inequality implies Theorem 1.1 of BPSS:
+
+**A normal complex surface singularity whose minimal good resolution graph has at least two nodes does not admit a rational homology disk (QHD) smoothing.**
+
+Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes A, B or C.
+
+By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
+
+The formalization of these classical comparison and smoothing-theoretic results is ongoing.
+>>>>>>> 896a09b (Add good-characteristic BPSS bound and unify proof)
 
 ## Implementation
 
@@ -77,7 +93,7 @@ lake env lean QHD/GoodCharacteristicFinalAxiomAudit.lean
 
 The project uses Lean `v4.37.0-rc1`.
 
-The two axiom audits check the original 16 key declarations and the 25 good-characteristic declarations (including the intrinsic theorem and its characteristic-zero specialization). Both reject any dependency other than the standard Lean axioms:
+The two axiom audits check 16 key declarations of the unified proof and the 25 good-characteristic declarations (including the intrinsic theorem and its characteristic-zero specialization). Both reject any dependency other than the standard Lean axioms:
 
 - `propext`
 - `Classical.choice`

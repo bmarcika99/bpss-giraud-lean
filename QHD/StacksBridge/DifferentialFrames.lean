@@ -2,7 +2,7 @@ import QHD.StacksBridge.CommonLineValue
 import QHD.StacksBridge.ScalarOpen
 import QHD.StacksBridge.SurfaceDifferentials
 import QHD.StacksBridge.TangentCharts
-import QHD.StacksBridge.SurfaceField
+import QHD.StacksBridge.NormalCoherence
 
 /-! # The three rational field frames from the cotangent sheaf
 

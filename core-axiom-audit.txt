@@ -22,10 +22,12 @@
 'QHD.StacksBridge.OpenCech.TangentCharts.exists_logarithmicTangentIso' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'QHD.StacksBridge.CanonicalGeometry.intrinsic_logarithmic_formula' depends on axioms: [propext,
+'QHD.StacksBridge.LineFrameGeometry.goodCharacteristic_intrinsic_cohomology' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'QHD.StacksBridge.LineFrameGeometry.logarithmic_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.abc_logarithmic_cohomology_goodCharacteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'QHD.StacksBridge.abc_logarithmic_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QHD.StacksBridge.abc_logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed the axiom check for all 16 declarations.

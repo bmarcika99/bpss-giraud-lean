@@ -1,4 +1,5 @@
 import QHD.Geometry.CohomologyExact
+import Mathlib.RingTheory.Flat.TorsionFree
 
 /-! Linear algebra over the coefficient field. The middle term of an
 exact triple need not be known to be finite in advance. -/

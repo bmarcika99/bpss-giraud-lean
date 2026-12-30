@@ -1,4 +1,7 @@
 import QHD.Geometry.ExactDimensions
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.TotallySplit
 
 /-!
 # Logarithmic fields on a two-pointed component

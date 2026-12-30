@@ -1,8 +1,10 @@
 import QHD.StacksBridge.GoodCharacteristicBound
+import QHD.StacksBridge.TangentCohomology
 import QHD.StacksBridge.DivisorialCover
 import QHD.StacksBridge.ResolutionNormality
 import QHD.StacksBridge.LogTangentPresentation
-import QHD.LineFrameFamily
+import QHD.StacksBridge.LineFrameData
+import QHD.StacksBridge.NormalAdjunctionData
 
 /-! # Construct parameter geometry without characteristic zero
 
@@ -115,9 +117,9 @@ theorem parameters_power (b : Built k g m) (R : MatrixRealization g k.finalWeigh
         D.divisors.logLine_coherent (Tangent.canonical_inv (resolutionOver (algebraMap K A) f))
     (G.parameters b R).power = G.power := rfl
 
-/-- The finite-characteristic comparison applies to the actual
-logarithmic tangent sheaf, after identifying the two normal kernels. -/
-theorem goodCharacteristic_intrinsic_bound [IsLocalRing A]
+/-- The bound, finiteness and normal bundle correction apply to the
+intrinsic logarithmic and ordinary tangent sheaves. -/
+theorem goodCharacteristic_intrinsic_cohomology [IsLocalRing A]
     (r : ExceptionalFamily f E)
     (b : Built k g m) (R : MatrixRealization g k.finalWeight M)
     {W T : ICycle ι} (hw : M.LeastFeasible (Intersection.logClass M.canonicalCycle) W)
@@ -125,9 +127,13 @@ theorem goodCharacteristic_intrinsic_bound [IsLocalRing A]
     {x i y : ι} {p q : ℤ} (chain : CoreChain M x i y p q)
     (hx : 3 ≤ M.valency x) (hy : 3 ≤ M.valency y)
     (hbad : (M.geometricBadInteger G.power.extra W T q : K) ≠ 0) :
-    (hDim (algebraMap K A) f 1
-      (logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) E) : ℤ) +
-      M.matrixFramingSum ≤ 0 := by
+    let S := logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) E
+    let T₀ := tangentSheaf (resolutionOver (algebraMap K A) f)
+    FiniteDimensional K (fieldH (algebraMap K A) f 1 S) ∧
+    FiniteDimensional K (fieldH (algebraMap K A) f 1 T₀) ∧
+      (hDim (algebraMap K A) f 1 S : ℤ) + M.matrixFramingSum ≤ 0 ∧
+      (hDim (algebraMap K A) f 1 T₀ : ℤ) =
+        hDim (algebraMap K A) f 1 S + ∑ i, (-M.entry i i - 1) := by
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
   letI : (tangentSheaf (resolutionOver (algebraMap K A) f)).IsCoherent :=
@@ -150,9 +156,29 @@ theorem goodCharacteristic_intrinsic_bound [IsLocalRing A]
   have hbad' : (M.geometricBadInteger P.power.extra W T q : K) ≠ 0 :=
     fun hz => hbad (he.symm.trans hz)
   have bound := P.goodCharacteristic_bound r b R hw hT hcor chain hx hy hbad'
+  letI : FiniteDimensional K (fieldH (algebraMap K A) f 1 N.presentation.logSheaf) :=
+    P.logarithmic_h1_finite r
+  have correction := TangentRestriction.cohomology_of_finite r N.presentation.restriction
+    (abc_diagonal_bounds b R).1
   obtain ⟨e,_⟩ := D.exists_logarithmicTangentIso G.snc
-  rw [hDim_iso (algebraMap K A) f 1 e]
-  exact bound
+  rw [← hDim_iso (algebraMap K A) f 1 e] at bound correction
+  exact ⟨Module.Finite.equiv (fieldEquiv (algebraMap K A) f 1 e.symm),
+    correction.1, bound, correction.2⟩
+
+/-- The finite-characteristic comparison applies to the actual
+logarithmic tangent sheaf, after identifying the two normal kernels. -/
+theorem goodCharacteristic_intrinsic_bound [IsLocalRing A]
+    (r : ExceptionalFamily f E)
+    (b : Built k g m) (R : MatrixRealization g k.finalWeight M)
+    {W T : ICycle ι} (hw : M.LeastFeasible (Intersection.logClass M.canonicalCycle) W)
+    (hT : 0 ≤ T) (hcor : ∀ i, M.irow T i ≤ -max 0 (M.irow W i))
+    {x i y : ι} {p q : ℤ} (chain : CoreChain M x i y p q)
+    (hx : 3 ≤ M.valency x) (hy : 3 ≤ M.valency y)
+    (hbad : (M.geometricBadInteger G.power.extra W T q : K) ≠ 0) :
+    (hDim (algebraMap K A) f 1
+      (logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) E) : ℤ) +
+      M.matrixFramingSum ≤ 0 :=
+  (G.goodCharacteristic_intrinsic_cohomology r b R hw hT hcor chain hx hy hbad).2.2.1
 
 end LineFrameGeometry
 end QHD.StacksBridge

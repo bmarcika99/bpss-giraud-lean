@@ -1,4 +1,5 @@
-import QHD.StacksBridge.RationalLogCover
+import QHD.StacksBridge.RationalLayerModels
+import QHD.StacksBridge.ComponentCohomology
 import QHD.Log.DualDeterminant
 
 /-! # Lifting from an actual component on an affine open

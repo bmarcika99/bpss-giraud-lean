@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic
 
 /-!
 # A logarithmic connection from a rational power trivialization

@@ -1,4 +1,6 @@
 import QHD.Log.PolynomialFields
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.RingTheory.Etale.Weakly
 
 /-! Recover the tangent line reading and its Euler quotients from fields.
 Only the values on the image of the projection enter the transition law.

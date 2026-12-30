@@ -72,15 +72,26 @@ def NonzeroImages (M : Intersection ι) (z : RCycle ι) (S O : CycleDimensions �
   ∀ B i, M.innerCycle ≤ B → M.Permitted (logClass z) B i →
     residue (logClass z) B i ≠ 0 → S.im B (basisCycle i) ≤ O.im B (basisCycle i)
 
-theorem defect_along_path (s : S.Valid) (l : L.Valid) (o : O.Valid)
-    (e : AdditiveEuler S L O) {z : RCycle ι} (r : NonzeroImages M z S O)
+/-! The bounded comparison is the main argument, in every characteristic. -/
+
+def NonzeroImagesBelow (M : Intersection ι) (z : RCycle ι) (W : ICycle ι)
+    (S O : CycleDimensions ι) : Prop :=
+  ∀ B i, M.innerCycle ≤ B → M.Permitted (logClass z) B i →
+    residue (logClass z) B i ≠ 0 → B i < W i →
+      S.im B (basisCycle i) ≤ O.im B (basisCycle i)
+
+theorem defect_along_bounded_path (s : S.Valid) (l : L.Valid) (o : O.Valid)
+    (e : AdditiveEuler S L O) {z : RCycle ι} {W : ICycle ι}
+    (r : NonzeroImagesBelow M z W S O)
     {p : ICycle ι → ι → Prop} {x y : ICycle ι} (path : UnitPath p x y)
     (hstep : ∀ D i, p D i → M.Permitted (shifted M z) D i ∧ residue (shifted M z) D i ≠ 0)
-    (hx : 0 ≤ x) :
+    (hx : 0 ≤ x) (hy : M.innerCycle + y ≤ W) :
     defect S L O (M.innerCycle + x) ≤ defect S L O (M.innerCycle + y) := by
+  revert hx hy
   induction path with
-  | nil => exact le_rfl
+  | nil => intro _ _; exact le_rfl
   | @cons x y i hi tail ih =>
+    intro hx hy
     obtain ⟨hp, hn⟩ := hstep x i hi
     have hc : castCycle (M.innerCycle + x) - logClass z = castCycle x - shifted M z := by
       rw [castCycle_add]
@@ -94,19 +105,24 @@ theorem defect_along_path (s : S.Valid) (l : L.Valid) (o : O.Valid)
       have hh := congrFun hc i
       change castCycle (M.innerCycle + x) i - logClass z i ≠ 0
       exact fun he => hn (hh.symm.trans he)
-    have hinc := r _ i (le_add_of_nonneg_right hx) hp' hn'
+    have hb : M.innerCycle + bump x i ≤ W :=
+      (add_le_add_right tail.increasing M.innerCycle).trans hy
+    have hlt : (M.innerCycle + x) i < W i := by
+      have he := hb i
+      simp only [Pi.add_apply,bump_same] at he ⊢
+      omega
+    have hinc := r _ i (le_add_of_nonneg_right hx) hp' hn' hlt
     have h := defect_mono s l o e (add_nonneg (inner_nonneg M) hx) (basis_nonneg i) hinc
     rw [add_assoc, ← bump_eq_add_basis] at h
-    exact h.trans (ih (hx.trans (le_bump x i)))
+    exact h.trans (ih (hx.trans (le_bump x i)) hy)
 
-/-- The nonzero restriction of constants and the zero restriction of
-global log fields on E' produce the strict gap in one step. -/
-theorem strict_log_comparison (s : S.Valid) (l : L.Valid) (o : O.Valid)
+
+theorem strict_log_comparison_bounded (s : S.Valid) (l : L.Valid) (o : O.Valid)
     (e : AdditiveEuler S L O) (oline : O.Line M 0) (rat : O.h 0 = 0)
     (unit : O.Constants) (hc : M.CutConnected) (hd : ∀ i, M.entry i i ≤ -2)
     (hn : ∃ i, 3 ≤ M.valency i) {z : RCycle ι} (hz : M.IsAnticanonical z)
     (hp : ∀ i, 0 < z i) {W : ICycle ι} (hw : M.LeastFeasible (logClass z) W)
-    (initial : S.im 0 M.innerCycle = 0) (r : NonzeroImages M z S O)
+    (initial : S.im 0 M.innerCycle = 0) (r : NonzeroImagesBelow M z W S O)
     (conormal : S.q0 (beforeZeros M z) (zeroBlock M z) ≤ O.q0 (beforeZeros M z) (zeroBlock M z))
     (terminal : S.h W ≤ L.h W + O.h W) : S.h 0 + 1 ≤ L.h 0 := by
   have hr := rational o oline rat unit
@@ -127,12 +143,16 @@ theorem strict_log_comparison (s : S.Valid) (l : L.Valid) (o : O.Valid)
     have hu := unit _ (inner_nonneg M) hne
     have hl := (l.bounds 0 _ le_rfl (inner_nonneg M)).1
     omega
-  obtain ⟨p,_,q⟩ := M.log_ordered_sequence hc hz hp hnz hr hn' hw
-  have hneg := defect_along_path s l o e r p
-    (fun _ _ h => ⟨h.1, ne_of_lt h.2⟩) le_rfl
+  obtain ⟨p,mid,q⟩ := M.log_ordered_sequence hc hz hp hnz hr hn' hw
+  have hlast : M.innerCycle + (W - M.innerCycle) = W := by abel
+  have hnegBound : M.innerCycle + cutoff (shifted M z) ≤ W := by
+    exact (add_le_add_right (mid.increasing.trans q.increasing) M.innerCycle).trans hlast.le
+  have hneg := defect_along_bounded_path s l o e r p
+    (fun _ _ h => ⟨h.1, ne_of_lt h.2⟩) le_rfl hnegBound
   rw [add_zero] at hneg
-  have hpos := defect_along_path s l o e r q
+  have hpos := defect_along_bounded_path s l o e r q
     (fun _ _ h => ⟨h.1, ne_of_gt h.2⟩) ((cutoff_nonneg _).trans (cutoff_le_afterZero _))
+    hlast.le
   rw [show M.innerCycle + (W - M.innerCycle) = W by abel] at hpos
   have hvan : O.h (beforeZeros M z + zeroBlock M z) = 0 := by
     rw [end_of_zeros]
@@ -152,25 +172,25 @@ theorem strict_log_comparison (s : S.Valid) (l : L.Valid) (o : O.Valid)
   unfold defect at htot
   omega
 
+
 open QHD.Lattice
 
-theorem abc_obstruction_bound {k : Kind} {g : Graph} {m : ℕ}
+theorem abc_obstruction_bound_bounded {k : Kind} {g : Graph} {m : ℕ}
     (b : Built k g m) (R : MatrixRealization g k.finalWeight M)
     (s : S.Valid) (l : L.Valid) (o : O.Valid) (e : AdditiveEuler S L O)
     (oline : O.Line M 0) (lline : L.Line M (logDegree M))
     (rat : O.h 0 = 0) (unit : O.Constants)
     (hc : M.CutConnected) (hn : ∃ i, 3 ≤ M.valency i)
     (initial : S.im 0 M.innerCycle = 0)
-    (images : ∀ z, M.IsAnticanonical z → NonzeroImages M z S O)
-    (conormal : ∀ z, M.IsAnticanonical z →
-      S.q0 (beforeZeros M z) (zeroBlock M z) ≤ O.q0 (beforeZeros M z) (zeroBlock M z))
-    (terminal : ∀ z W, M.IsAnticanonical z → M.LeastFeasible (logClass z) W →
-      (∀ i, 0 < residue (logClass z) W i) → S.h W ≤ L.h W + O.h W) :
+    {z : RCycle ι} (hz : M.IsAnticanonical z)
+    {W : ICycle ι} (hw : M.LeastFeasible (logClass z) W)
+    (images : NonzeroImagesBelow M z W S O)
+    (conormal : S.q0 (beforeZeros M z) (zeroBlock M z) ≤
+      O.q0 (beforeZeros M z) (zeroBlock M z))
+    (terminal : (∀ i, 0 < residue (logClass z) W i) → S.h W ≤ L.h W + O.h W) :
     S.h 0 + M.matrixFramingSum ≤ 0 := by
   obtain ⟨hd,hs⟩ := abc_diagonal_bounds b R
-  obtain ⟨z,hz⟩ := M.anticanonical_exists
   have hp := M.anticanonical_pos hz hc hd hs
-  obtain ⟨W,hw,_⟩ := M.giraud_exists (logClass z)
   have hW := M.log_feasible_nonneg hp hw.1
   have hr := rational o oline rat unit
   have hnz : z ≠ 0 := by
@@ -195,8 +215,49 @@ theorem abc_obstruction_bound {k : Kind} {g : Graph} {m : ℕ}
   unfold logDegree at hg
   rw [M.eulerTwice_log_degree, neg_neg] at hg
   exact abc_matrix_technical b R W _ _ hg
-    (strict_log_comparison s l o e oline rat unit hc hd hn hz hp hw initial
-      (images z hz) (conormal z hz) (terminal z W hz hw hres))
+    (strict_log_comparison_bounded s l o e oline rat unit hc hd hn hz hp hw initial
+      images conormal (terminal hres))
+
+theorem defect_along_path (s : S.Valid) (l : L.Valid) (o : O.Valid)
+    (e : AdditiveEuler S L O) {z : RCycle ι} (r : NonzeroImages M z S O)
+    {p : ICycle ι → ι → Prop} {x y : ICycle ι} (path : UnitPath p x y)
+    (hstep : ∀ D i, p D i → M.Permitted (shifted M z) D i ∧ residue (shifted M z) D i ≠ 0)
+    (hx : 0 ≤ x) :
+    defect S L O (M.innerCycle + x) ≤ defect S L O (M.innerCycle + y) := by
+  exact defect_along_bounded_path s l o e (z := z) (W := M.innerCycle + y)
+    (fun B i hB hp hn _ => r B i hB hp hn) path hstep hx le_rfl
+
+/-- The unrestricted nonzero-image hypothesis implies the bounded comparison. -/
+theorem strict_log_comparison (s : S.Valid) (l : L.Valid) (o : O.Valid)
+    (e : AdditiveEuler S L O) (oline : O.Line M 0) (rat : O.h 0 = 0)
+    (unit : O.Constants) (hc : M.CutConnected) (hd : ∀ i, M.entry i i ≤ -2)
+    (hn : ∃ i, 3 ≤ M.valency i) {z : RCycle ι} (hz : M.IsAnticanonical z)
+    (hp : ∀ i, 0 < z i) {W : ICycle ι} (hw : M.LeastFeasible (logClass z) W)
+    (initial : S.im 0 M.innerCycle = 0) (r : NonzeroImages M z S O)
+    (conormal : S.q0 (beforeZeros M z) (zeroBlock M z) ≤ O.q0 (beforeZeros M z) (zeroBlock M z))
+    (terminal : S.h W ≤ L.h W + O.h W) : S.h 0 + 1 ≤ L.h 0 := by
+  exact strict_log_comparison_bounded s l o e oline rat unit hc hd hn hz hp hw initial
+    (fun B i hB hp' hn' _ => r B i hB hp' hn') conormal terminal
+
+/-- Compatibility interface: choose the Giraud cycle and apply the bounded proof. -/
+theorem abc_obstruction_bound {k : Kind} {g : Graph} {m : ℕ}
+    (b : Built k g m) (R : MatrixRealization g k.finalWeight M)
+    (s : S.Valid) (l : L.Valid) (o : O.Valid) (e : AdditiveEuler S L O)
+    (oline : O.Line M 0) (lline : L.Line M (logDegree M))
+    (rat : O.h 0 = 0) (unit : O.Constants)
+    (hc : M.CutConnected) (hn : ∃ i, 3 ≤ M.valency i)
+    (initial : S.im 0 M.innerCycle = 0)
+    (images : ∀ z, M.IsAnticanonical z → NonzeroImages M z S O)
+    (conormal : ∀ z, M.IsAnticanonical z →
+      S.q0 (beforeZeros M z) (zeroBlock M z) ≤ O.q0 (beforeZeros M z) (zeroBlock M z))
+    (terminal : ∀ z W, M.IsAnticanonical z → M.LeastFeasible (logClass z) W →
+      (∀ i, 0 < residue (logClass z) W i) → S.h W ≤ L.h W + O.h W) :
+    S.h 0 + M.matrixFramingSum ≤ 0 := by
+  obtain ⟨z,hz⟩ := M.anticanonical_exists
+  obtain ⟨W,hw,_⟩ := M.giraud_exists (logClass z)
+  exact abc_obstruction_bound_bounded b R s l o e oline lline rat unit hc hn initial hz hw
+    (fun B i hB hp hn _ => images z hz B i hB hp hn)
+    (conormal z hz) (terminal z W hz hw)
 
 end CycleDimensions
 end QHD.Geometry

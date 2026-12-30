@@ -1,3 +1,4 @@
+import QHD.StacksBridge.LogRestrictionData
 import QHD.StacksBridge.ComponentExactH0
 
 /-! # Reduction using the canonical twisted normal inclusion
@@ -105,6 +106,27 @@ variable [O.IsCoherent] [S.IsCoherent] [L.IsCoherent]
     {P' : Plane K H} {A' : Atlas P' (logClass z)}
     {C : RationalPair ρ f E O S L A'}
 
+/-- Compare the two restriction images at a permitted step using the
+actual coefficient-field residue. This works over every coefficient field. -/
+theorem RationalPair.Pairs.image_of_weightScalar_ne_zero (p : C.Pairs)
+    (v : ∀ k, C.Visible k) (o : C.Exhausts) (hz : M.IsAnticanonical z)
+    (det : ProjectiveLineRestrictions ρ f E M L (logDegree M))
+    (triv : ProjectiveLineRestrictions ρ f E M O 0)
+    (t : ComponentSequences E O S L) {W : ICycle ι} {i : ι}
+    (hW : 0 ≤ W) (hp : M.Permitted (logClass z) W i)
+    (hn : A'.weightScalar W i ≠ 0) :
+    (dimensions ρ f E S).im W (basisCycle i) ≤
+      (dimensions ρ f E O).im W (basisCycle i) := by
+  letI hO := (components_finite_of_p1 ρ f E triv W i hW).1
+  letI hS := (components_finite_of_normal ρ f E (components_finite_of_p1 ρ f E triv)
+    (components_finite_of_p1 ρ f E det) t W i hW).1
+  obtain ⟨j⟩ := p.normal hW i
+  have hj := p.bijective hW j det hz hp
+  obtain ⟨D⟩ := j.reduction hW v o
+  obtain ⟨d,r,comm,act⟩ := D.square_over hj
+  exact Int.ofNat_le.mpr (residue_image_bound (restriction ρ f E S W (basisCycle i))
+    (restriction ρ f E O W (basisCycle i)) j.map hj.2 d r _ hn comm act)
+
 theorem RationalPair.Pairs.images [Algebra ℚ K] (p : C.Pairs) (v : ∀ k, C.Visible k) (o : C.Exhausts)
     (hz : M.IsAnticanonical z)
     (det : ProjectiveLineRestrictions ρ f E M L (logDegree M))
@@ -113,18 +135,10 @@ theorem RationalPair.Pairs.images [Algebra ℚ K] (p : C.Pairs) (v : ∀ k, C.Vi
     CycleDimensions.NonzeroImages M z (dimensions ρ f E S) (dimensions ρ f E O) := by
   intro W i h hp hn
   have hW := (inner_nonneg M).trans h
-  letI hO := (components_finite_of_p1 ρ f E triv W i hW).1
-  letI hS := (components_finite_of_normal ρ f E (components_finite_of_p1 ρ f E triv)
-    (components_finite_of_p1 ρ f E det) t W i hW).1
-  obtain ⟨j⟩ := p.normal hW i
-  have hj := p.bijective hW j det hz hp
-  obtain ⟨D⟩ := j.reduction hW v o
-  obtain ⟨d,r,comm,act⟩ := D.square hj
-  have hc : algebraMap ℚ K (residue (logClass z) W i) ≠ 0 := by
-    intro he
-    exact hn ((algebraMap ℚ K).injective (he.trans (map_zero _).symm))
-  exact Int.ofNat_le.mpr (residue_image_bound (restriction ρ f E S W (basisCycle i))
-    (restriction ρ f E O W (basisCycle i)) j.map hj.2 d r _ hc comm act)
+  apply p.image_of_weightScalar_ne_zero v o hz det triv t hW hp
+  rw [A'.weightScalar_eq_cast_residue W i]
+  intro he
+  exact hn ((algebraMap ℚ K).injective (he.trans (map_zero _).symm))
 
 end QHD.StacksBridge.OpenCech
 

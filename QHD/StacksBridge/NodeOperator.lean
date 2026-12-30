@@ -1,6 +1,6 @@
 import QHD.StacksBridge.NodeDivision
 import QHD.Log.EquationJet
-import QHD.StacksBridge.CrossingValues
+import QHD.StacksBridge.CoreCrossingValues
 
 /-! The scalar read by the two branches is constructed from one affine
 field. First divide out the two twisting factors, then use membership

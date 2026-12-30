@@ -1,4 +1,4 @@
-import QHD.StacksBridge.RationalEquivalence
+import QHD.StacksBridge.AffineRationalSections
 
 /-! # The three flags in one Čech degree
 

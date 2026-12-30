@@ -1,3 +1,4 @@
+import QHD.StacksBridge.LogRestrictionData
 import QHD.StacksBridge.ForestMarks
 
 /-! # The conormal comparison from affine incidence and polynomial data

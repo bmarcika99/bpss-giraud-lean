@@ -1,5 +1,9 @@
 import QHD.Geometry.ExactDimensions
 import QHD.Numerical.ResolutionWeights
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.TotallySplit
 
 /-! # Prescribing a direction in each component space
 

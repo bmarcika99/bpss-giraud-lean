@@ -1,4 +1,6 @@
 import QHD.Log.PowerConnection
+import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.RingTheory.Kaehler.Basic
 
 /-! Recover the rational derivations, chain rule and commutation from
 a two-element basis of the module of Kähler differentials. -/

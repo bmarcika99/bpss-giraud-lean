@@ -1,4 +1,5 @@
 import QHD.Numerical.OrderedResidues
+import Mathlib.Algebra.Order.Star.Int
 
 /-! Numerical canonical cycles, rationality, and the peeling lemma replacing
 Fujino's analytic vanishing. No geometric rationality criterion is assumed

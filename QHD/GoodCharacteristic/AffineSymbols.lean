@@ -1,5 +1,5 @@
 import QHD.Log.ComponentSymbols
-import QHD.GoodCharacteristic.FlagFiltration
+import QHD.Geometry.ResidueFiltration
 
 /-! # Read normal symbols using the coefficient-field residue -/
 

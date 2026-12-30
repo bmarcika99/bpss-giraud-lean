@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Tactic
 
 /-! Arithmetic of Section 4 of BPSS-Giraud-v16.
 Use twice the quadratic function: q2 = 2 q, so no division of integers

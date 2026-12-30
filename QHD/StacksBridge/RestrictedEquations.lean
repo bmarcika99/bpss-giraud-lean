@@ -95,57 +95,75 @@ private theorem turn {p q : Polynomial K} {c : K} (hc : c ≠ 0)
 
 variable [IsProper f] [(structureModule X).IsCoherent]
 
-theorem on_both_charts (D : TangentCharts Y E M V) (i j : ι) (ne : i ≠ j) :
-    AtInfinity (M.entry i j) ((Y i).readOn V.U (D.opens.coordinates i).left (D.onU j).x) ∧
-    AtInfinity (M.entry i j) ((Y i).readOn V.V (D.opens.coordinates i).right (D.onV j).x) := by
-  let b := D.opens.coordinates i
-  let u := D.onU j
-  let v := D.onV j
-  let u' := u.restrictTo (V := commonOpen f V) V.l
-  let v' := v.restrictTo (V := commonOpen f V) V.r
-  obtain ⟨a⟩ := D.divisors.single i j
-  obtain ⟨z, dz, gz⟩ := (Y i).dual_exists V.affineU (D.opens.in_left i) (M.entry i j)
-    (sectionOf a u) (generates a u)
-  obtain ⟨w, dw, gw⟩ := (Y i).dual_exists V.affineV (D.opens.in_right i) (M.entry i j)
-    (sectionOf a v) (generates a v)
-  let F := (Y i).push (M.entry i j)
-  have dl : (Y i).Dual (sectionOf a u') (res F V.l z) := by
+/-- Keep the component line, its degree and the two equations explicit.
+In particular, elaboration of dual generators need not recover these data
+from the projections of a `TangentCharts` record. -/
+private theorem on_both_charts_aux (L : EmbeddedLine ρ f) (m : ℤ) (hm : 0 ≤ m)
+    (b : LineCoordinates.Pair K (L.j ⁻¹ᵁ V.U) (L.j ⁻¹ᵁ V.V))
+    (u : ComponentEquation E j (firstOpen V))
+    (v : ComponentEquation E j (secondOpen V))
+    (hu : L.InChart V.U) (hv : L.InChart V.V)
+    (a : onComponent E (structureModule X) (basisCycle j) i ≅ L.push (-m)) :
+    AtInfinity m (L.readOn V.U b.left u.x) ∧
+    AtInfinity m (L.readOn V.V b.right v.x) := by
+  let u' : ComponentEquation E j (commonOpen f V) :=
+    u.restrictTo (V := commonOpen f V) V.l
+  let v' : ComponentEquation E j (commonOpen f V) :=
+    v.restrictTo (V := commonOpen f V) V.r
+  have ez := L.dual_exists (U := V.U) V.affineU hu m
+    (sectionOf (i := i) (j := j) (L := L) (m := m) a u)
+    (generates (i := i) (j := j) (L := L) (m := m) a u)
+  have ew := L.dual_exists (U := V.V) V.affineV hv m
+    (sectionOf (i := i) (j := j) (L := L) (m := m) a v)
+    (generates (i := i) (j := j) (L := L) (m := m) a v)
+  obtain ⟨z, dz, gz⟩ := ez
+  obtain ⟨w, dw, gw⟩ := ew
+  let F := L.push m
+  have dl : L.Dual (sectionOf (i := i) (j := j) (L := L) (m := m) a u') (res F V.l z) := by
     unfold u'
     rw [shrink]
     exact dz.restrict V.l
-  have dr : (Y i).Dual (sectionOf a v') (res F V.r w) := by
+  have dr : L.Dual (sectionOf (i := i) (j := j) (L := L) (m := m) a v') (res F V.r w) := by
     unfold v'
     rw [shrink]
     exact dw.restrict V.r
   obtain ⟨r, hr⟩ := v'.multiple u'
   obtain ⟨s, hs⟩ := u'.multiple v'
-  have er : res F V.r w = r • res F V.l z := dual_change dr dl hr
-  have es : res F V.l z = s • res F V.r w := dual_change dl dr hs
-  let φ := (Y i).readOn V.over b.both
+  have er : res F V.r w = r • res F V.l z := dual_change (i := i) (j := j) (L := L) (m := m) (a := a) dr dl hr
+  have es : res F V.l z = s • res F V.r w := dual_change (i := i) (j := j) (L := L) (m := m) (a := a) dl dr hs
+  let φ := L.readOn V.over b.both
   have unit : φ r * φ s = 1 := by
     have hz : (r*s-1) • res F V.l z = 0 := by
       rw [sub_smul, one_smul, mul_comm r s, mul_smul, ← er, ← es, sub_self]
     have he := (dl.annihilator _).mp hz
     have h : φ (r*s-1) = 0 := by
-      let e : Γ(pLine K, (Y i).j ⁻¹ᵁ (commonOpen f V).val) ≃+* LaurentPolynomial K :=
+      let e : Γ(pLine K, L.j ⁻¹ᵁ (commonOpen f V).val) ≃+* LaurentPolynomial K :=
         b.both
-      change e ((Y i).j.app (commonOpen f V).val (r*s-1)) = 0
-      exact (congrArg (fun t : Γ(pLine K, (Y i).j ⁻¹ᵁ (commonOpen f V).val) =>
+      change e (L.j.app (commonOpen f V).val (r*s-1)) = 0
+      exact (congrArg (fun t : Γ(pLine K, L.j ⁻¹ᵁ (commonOpen f V).val) =>
         e t) he).trans (map_zero e)
     rwa [map_sub, map_mul, map_one, sub_eq_zero] at h
   obtain ⟨c, n, hc, he⟩ := AffineAxis.laurent_unit unit
-  have hn := transition_degree V (Y i) (M.offdiag i j ne) b z w gz gw
+  have hn := transition_degree V L (m := m) hm b z w gz gw
     (fun x => dz.annihilator x) (fun x => dw.annihilator x) (fun x => dl.annihilator x)
     r er hc he
   subst n
-  have glue : ((Y i).readOn V.U b.left u.x).toLaurent =
-      C c * T (M.entry i j) * invert ((Y i).readOn V.V b.right v.x).toLaurent := by
+  have glue : (L.readOn V.U b.left u.x).toLaurent =
+      C c * T m * invert (L.readOn V.V b.right v.x).toLaurent := by
     have e : φ u'.x = φ r * φ v'.x := by rw [hr, map_mul]
     rw [he] at e
-    exact ((Y i).read_left (U := V.U) (V := V.V) b u.x).symm.trans
-      (e.trans (congrArg (fun t => C c * T (M.entry i j) * t)
-        ((Y i).read_right (U := V.U) (V := V.V) b v.x)))
+    exact (L.read_left (U := V.U) (V := V.V) b u.x).symm.trans
+      (e.trans (congrArg (fun t => C c * T m * t)
+        (L.read_right (U := V.U) (V := V.V) b v.x)))
   exact ⟨laurent_glue glue, turn hc glue⟩
+
+theorem on_both_charts (D : TangentCharts Y E M V) (i j : ι) (ne : i ≠ j) :
+    AtInfinity (M.entry i j) ((Y i).readOn V.U (D.opens.coordinates i).left (D.onU j).x) ∧
+    AtInfinity (M.entry i j) ((Y i).readOn V.V (D.opens.coordinates i).right (D.onV j).x) := by
+  obtain ⟨a⟩ := D.divisors.single i j
+  exact on_both_charts_aux (i := i) (j := j) (V := V) (E := E)
+    (Y i) (M.entry i j) (M.offdiag i j ne) (D.opens.coordinates i)
+    (D.onU j) (D.onV j) (D.opens.in_left i) (D.opens.in_right i) a
 
 end QHD.StacksBridge.OpenCech.Crossings
 

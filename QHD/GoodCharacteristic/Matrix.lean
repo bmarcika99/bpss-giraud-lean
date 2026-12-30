@@ -1,4 +1,4 @@
-import QHD.Algebra.Principal
+import QHD.Algebra.PrincipalMatrix
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-! # Intersection kernels over an arbitrary coefficient field

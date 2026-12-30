@@ -1,4 +1,4 @@
-import QHD.Geometry.CycleCohomology
+import QHD.Geometry.FiniteCycleNumerics
 import QHD.Numerical.ConnectedPeeling
 
 /-!

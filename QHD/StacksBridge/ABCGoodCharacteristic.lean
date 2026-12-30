@@ -99,18 +99,21 @@ end Construction
 
 variable {C : ι → EmbeddedLine (algebraMap K A) f}
 
-/-- The BPSS inequality with the original geometric hypotheses and
-characteristic zero replaced by a single graph-dependent arithmetic
-condition. This theorem also applies when K is finite. -/
-theorem abc_logarithmic_bound_goodCharacteristic
+/-- The BPSS bound together with finiteness and the tangent dimension
+formula, under the same graph-dependent good-characteristic condition. -/
+theorem abc_logarithmic_cohomology_goodCharacteristic
     (good : M.GoodCharacteristic K)
     (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
     (proj : IsProjectiveMorphism f) (iso : IsIso (f ∣_ puncturedSpectrum A))
     (H : FullExceptionalDivisor C M) (nodes : TwoNodes M)
     (rational : Subsingleton (fieldH (algebraMap K A) f 1 (structureModule X))) :
-    (hDim (algebraMap K A) f 1
-      (logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) (lineIdeals C)) : ℤ) +
-      M.matrixFramingSum ≤ 0 := by
+    let S := logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) (lineIdeals C)
+    let T := tangentSheaf (resolutionOver (algebraMap K A) f)
+    FiniteDimensional K (fieldH (algebraMap K A) f 1 S) ∧
+    FiniteDimensional K (fieldH (algebraMap K A) f 1 T) ∧
+      (hDim (algebraMap K A) f 1 S : ℤ) + M.matrixFramingSum ≤ 0 ∧
+      (hDim (algebraMap K A) f 1 T : ℤ) =
+        hDim (algebraMap K A) f 1 S + ∑ i, (-M.entry i i - 1) := by
   letI : IsNoetherianRing A := Algebra.EssFiniteType.isNoetherianRing K A
   letI : IsProper f := isProper_of_isProjectiveMorphism f proj
   have hc := M.cutConnected_of_connected (b.realized_connected a)
@@ -133,10 +136,24 @@ theorem abc_logarithmic_bound_goodCharacteristic
       (resolutionOver (algebraMap K A) f).relativeDifferentials 2 :=
     D.cotangent_rank_two r
   obtain ⟨G,he⟩ := hG
-  apply G.goodCharacteristic_intrinsic_bound r b a cert.least cert.effective
+  apply G.goodCharacteristic_intrinsic_cohomology r b a cert.least cert.effective
     cert.correction cert.chain cert.left_node cert.right_node
   rw [he]
   exact hbad
+
+/-- The BPSS inequality with the original geometric hypotheses and
+characteristic zero replaced by a single graph-dependent arithmetic
+condition. This theorem also applies when K is finite. -/
+theorem abc_logarithmic_bound_goodCharacteristic
+    (good : M.GoodCharacteristic K)
+    (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
+    (proj : IsProjectiveMorphism f) (iso : IsIso (f ∣_ puncturedSpectrum A))
+    (H : FullExceptionalDivisor C M) (nodes : TwoNodes M)
+    (rational : Subsingleton (fieldH (algebraMap K A) f 1 (structureModule X))) :
+    (hDim (algebraMap K A) f 1
+      (logarithmicTangentSheaf (resolutionOver (algebraMap K A) f) (lineIdeals C)) : ℤ) +
+      M.matrixFramingSum ≤ 0 :=
+  (abc_logarithmic_cohomology_goodCharacteristic good b a proj iso H nodes rational).2.2.1
 
 /-- The new construction recovers the characteristic-zero conclusion
 with the same inputs. -/

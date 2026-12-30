@@ -1,4 +1,5 @@
 import QHD.Algebra.ForestGauge
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-! Bridges from Mathlib's graph theory to the matrix/cut/leaf interfaces.
 The hereditary leaf condition is proved by choosing a longest path whose

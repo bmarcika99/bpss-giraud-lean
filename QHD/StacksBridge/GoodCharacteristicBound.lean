@@ -1,16 +1,16 @@
-import QHD.SheafResolution
-import QHD.GoodCharacteristic.BoundedComparison
+import QHD.Lattice.RealizedTree
+import QHD.StacksBridge.ParameterData
+import QHD.Geometry.LogComparison
 import QHD.StacksBridge.GoodCharacteristicRationalCover
 import QHD.StacksBridge.GoodCharacteristicForest
+import QHD.StacksBridge.DegreeZeroLifting
 
 /-! # The good-characteristic Giraud argument from parameter geometry
 
 All arithmetic restrictions are obtained from the finite graph certificate.
 The zero-residue block and terminal cohomology are proved from the
-existing component data and rational pair. The final construction of
-ParameterGeometry from the resolution is a separate task: this theorem
-is not yet the unconditional good-characteristic analogue of
-abc_logarithmic_bound. -/
+existing component data and rational pair. `ABCGoodCharacteristic` builds
+these data from the intrinsic resolution. -/
 
 noncomputable section
 
@@ -38,6 +38,19 @@ variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
 namespace ParameterGeometry
 
 variable (G : ParameterGeometry ρ f E M Y O S L H)
+
+include G in
+/-- The logarithmic tangent H^1 is finite independently of the residue
+arithmetic. Use the actual component restriction sequences and the
+origin of the exceptional twists. -/
+theorem logarithmic_h1_finite (r : ExceptionalFamily f E) :
+    FiniteDimensional K (fieldH ρ f 1 S) := by
+  have a := components_finite_of_p1 ρ f E G.structureTwists.restrictions
+  have c := components_finite_of_p1 ρ f E G.logTwists.restrictions
+  have d := components_finite_of_normal ρ f E a c (G.lifts.pairs G.logTwists).sequences
+  letI : FiniteDimensional K (fieldH ρ f 1 (twisted E S 0)) :=
+    twisted_finite ρ f E S r (layers_finite_of_components ρ f E S d) (B := 0) le_rfl
+  exact Module.Finite.equiv (fieldEquiv ρ f 1 (OpenCech.Pluri.origin E S))
 
 /-- Assemble the three residue comparisons using exactly the bounded
 Giraud paths and the graph-dependent terminal correction. -/

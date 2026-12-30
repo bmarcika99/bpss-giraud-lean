@@ -1,5 +1,5 @@
-import Mathlib
 import StacksFrontier.AlgebraicGeometry.ProjectiveSpace.Cohomology.SerreComputation
+import Mathlib.Tactic
 
 /-! First adapter to the actual sheaf cohomology in Stacks. The monomial
 count is proved here for P^1, including the negative-degree case. The

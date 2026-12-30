@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic
 
 /-! The leading-coefficient identity in BPSS's zero-residue section
 argument. The degree bound is stated using Polynomial.degree, so the

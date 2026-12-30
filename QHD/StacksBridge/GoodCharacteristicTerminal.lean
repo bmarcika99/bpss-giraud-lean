@@ -1,6 +1,6 @@
 import QHD.StacksBridge.ComponentCohomology
 import QHD.GoodCharacteristic.Arithmetic
-import QHD.GoodCharacteristic.NormalFiltration
+import QHD.Geometry.TerminalFiltration
 
 /-! # Graph-dependent terminal restriction in arbitrary characteristic
 

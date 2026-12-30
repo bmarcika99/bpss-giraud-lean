@@ -1,4 +1,5 @@
-import QHD.StacksBridge.OpenSections
+import QHD.StacksBridge.OpenSectionsBasic
+import QHD.StacksBridge.AmbientCech
 import StacksFrontier.AlgebraicGeometry.Modules.QuasicoherentBaseChange
 import StacksFrontier.AlgebraicGeometry.ModuleHomGlue.Restrict
 

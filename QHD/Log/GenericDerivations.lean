@@ -1,4 +1,5 @@
 import QHD.Log.NormalAction
+import Mathlib.RingTheory.Etale.Kaehler
 
 /-! # Derivations at the generic point
 

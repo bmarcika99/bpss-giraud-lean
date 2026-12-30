@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Rat
+import Mathlib.Tactic
 
 /-! Numerical intersection theory, independent of geometry. The matrix is
 integral; its quadratic form is tested over Q. We use entry i j = E_i E_j.

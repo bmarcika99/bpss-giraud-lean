@@ -1,5 +1,6 @@
 import QHD.Geometry.TerminalFiltration
 import QHD.Geometry.CycleDimensions
+import Mathlib.Algebra.Module.StablyFree.Basic
 
 /-! # Quotients of sections by orders of vanishing
 

@@ -1,4 +1,10 @@
-import QHD.StacksBridge.ABCPowerAtlas
+import QHD.StacksBridge.ResolutionChartExistence
+import QHD.StacksBridge.AutomaticSNC
+import QHD.StacksBridge.ChartDifferentials
+import QHD.StacksBridge.PowerDivisor
+import QHD.StacksBridge.DivisorialAtlas
+import QHD.Lattice.FinalWeights
+import QHD.Lattice.RealizedTree
 import QHD.GoodCharacteristic.GraphCertificate
 
 /-! # Construct the power atlas in good characteristic

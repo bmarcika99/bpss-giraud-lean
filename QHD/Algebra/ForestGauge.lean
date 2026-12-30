@@ -1,4 +1,7 @@
 import QHD.Numerical.ResolutionWeights
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-! The diagonal gauge in the zero-residue tangential vanishing lemma.
 A rooted forest is represented by a height function, with distinct

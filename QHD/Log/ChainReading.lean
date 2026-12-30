@@ -1,4 +1,5 @@
 import QHD.Log.ChainCharts
+import Mathlib.Algebra.AffineMonoid.UniqueSums
 
 /-! # Recover two-point gluing by reading sections on the affine charts
 

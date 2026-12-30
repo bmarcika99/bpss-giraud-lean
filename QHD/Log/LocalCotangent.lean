@@ -1,4 +1,6 @@
 import QHD.Log.PrimitiveMinors
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
 
 /-! # Constructing regular parameters in the function field
 

@@ -1,4 +1,5 @@
 import QHD.StacksBridge.AffineComponentLifts
+import QHD.StacksBridge.ProjectiveComponents
 import StacksFrontier.AlgebraicGeometry.ProjTrivialization.Basic
 
 /-! # A single generator on the affine part of a projective line

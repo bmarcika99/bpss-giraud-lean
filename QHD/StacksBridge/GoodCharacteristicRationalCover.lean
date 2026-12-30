@@ -41,15 +41,8 @@ theorem RationalPair.Pairs.image_over (p : C.Pairs)
     (hn : M.residueOver K d.extra i (W i) ≠ 0) :
     (dimensions ρ f E S).im W (basisCycle i) ≤
       (dimensions ρ f E O).im W (basisCycle i) := by
-  letI hO := (components_finite_of_p1 ρ f E triv W i hW).1
-  letI hS := (components_finite_of_normal ρ f E (components_finite_of_p1 ρ f E triv)
-    (components_finite_of_p1 ρ f E det) t W i hW).1
-  obtain ⟨j⟩ := p.normal hW i
-  have hj := p.bijective hW j det M.canonicalCycle_spec hp
-  obtain ⟨D⟩ := j.reduction hW v o
-  obtain ⟨g,r,comm,act⟩ := D.square_of_residueOver (B := B) hj
-  exact Int.ofNat_le.mpr (residue_image_bound (restriction ρ f E S W (basisCycle i))
-    (restriction ρ f E O W (basisCycle i)) j.map hj.2 g r _ hn comm act)
+  apply p.image_of_weightScalar_ne_zero v o M.canonicalCycle_spec det triv t hW hp
+  simpa only [B.weightScalar_eq_residueOver W i] using hn
 
 /-- All terminal shifts which occur in the bounded thickening are good.
 The rational residue is used only to establish a nonzero integer factor. -/

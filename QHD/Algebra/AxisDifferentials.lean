@@ -1,4 +1,3 @@
-import Mathlib
 import QHD.Log.AffineAxis
 
 /-! # Differentials along a principal affine line

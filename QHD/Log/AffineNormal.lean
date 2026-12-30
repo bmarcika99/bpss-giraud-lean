@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Tactic
 
 /-! # The normal derivative on an affine SNC chart
 

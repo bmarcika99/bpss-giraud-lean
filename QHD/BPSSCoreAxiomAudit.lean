@@ -1,7 +1,7 @@
 import QHD.StacksBridge.ABCLogarithmicBound
 import Lean.Util.CollectAxioms
 
-/-! # Transitive axiom audit: algebraic BPSS estimate only -/
+/-! # Public axiom audit for the unified intrinsic BPSS estimate -/
 
 #print axioms QHD.StacksBridge.LogTangent.closedIdeal_qc
 #print axioms QHD.StacksBridge.LogTangent.affineUnit_surjective
@@ -15,8 +15,8 @@ import Lean.Util.CollectAxioms
 #print axioms QHD.StacksBridge.OpenCech.TangentCharts.equation_kernel_affine
 #print axioms QHD.StacksBridge.OpenCech.TangentCharts.logarithmicTangentSubmodule_eq
 #print axioms QHD.StacksBridge.OpenCech.TangentCharts.exists_logarithmicTangentIso
-#print axioms QHD.StacksBridge.CanonicalGeometry.intrinsic_logarithmic_formula
-#print axioms QHD.StacksBridge.LineFrameGeometry.logarithmic_cohomology
+#print axioms QHD.StacksBridge.LineFrameGeometry.goodCharacteristic_intrinsic_cohomology
+#print axioms QHD.StacksBridge.abc_logarithmic_cohomology_goodCharacteristic
 #print axioms QHD.StacksBridge.abc_logarithmic_cohomology
 #print axioms QHD.StacksBridge.abc_logarithmic_bound
 
@@ -36,8 +36,8 @@ run_cmd do
     ``QHD.StacksBridge.OpenCech.TangentCharts.equation_kernel_affine,
     ``QHD.StacksBridge.OpenCech.TangentCharts.logarithmicTangentSubmodule_eq,
     ``QHD.StacksBridge.OpenCech.TangentCharts.exists_logarithmicTangentIso,
-    ``QHD.StacksBridge.CanonicalGeometry.intrinsic_logarithmic_formula,
-    ``QHD.StacksBridge.LineFrameGeometry.logarithmic_cohomology,
+    ``QHD.StacksBridge.LineFrameGeometry.goodCharacteristic_intrinsic_cohomology,
+    ``QHD.StacksBridge.abc_logarithmic_cohomology_goodCharacteristic,
     ``QHD.StacksBridge.abc_logarithmic_cohomology,
     ``QHD.StacksBridge.abc_logarithmic_bound
   ]

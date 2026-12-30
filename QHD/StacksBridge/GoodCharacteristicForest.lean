@@ -1,5 +1,5 @@
 import QHD.StacksBridge.ForestComparison
-import QHD.GoodCharacteristic.ZeroCoordinates
+import QHD.Geometry.LogSections
 
 /-! # Glue normal coefficients in good characteristic
 

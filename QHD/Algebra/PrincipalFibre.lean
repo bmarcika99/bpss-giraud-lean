@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.RingTheory.Ideal.UFD
+import Mathlib.Tactic
 
 /-! # Factoriality along a principal subscheme
 

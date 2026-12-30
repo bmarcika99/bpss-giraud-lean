@@ -1,5 +1,5 @@
-import QHD.StacksBridge.CrossingValues
-import QHD.StacksBridge.MarkedBranches
+import QHD.StacksBridge.CoreCrossingValues
+import QHD.StacksBridge.MarkedBranchData
 
 /-! # Marked coordinates with intrinsic restriction to the zero block
 

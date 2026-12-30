@@ -1,5 +1,5 @@
 import QHD.Geometry.ExactDimensions
-import QHD.StacksBridge.CycleCohomologyLES
+import QHD.StacksBridge.FiniteCycleLES
 
 /-! The coefficient field acts through a specified homomorphism K → A.
 Restriction of scalars preserves the functions in the long exact sequence.

@@ -1,4 +1,5 @@
 import QHD.Log.CotangentSplitting
+import Mathlib.LinearAlgebra.ExteriorPower.Pairing
 
 /-! # The exterior square of a finite splitting of the differentials
 

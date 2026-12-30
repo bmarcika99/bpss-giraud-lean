@@ -1,5 +1,6 @@
 import QHD.Log.ChainCharts
-import QHD.StacksBridge.DivisorialModel
+import QHD.StacksBridge.ProjectiveComponents
+import QHD.StacksBridge.LogRestrictionData
 
 /-!
 # Derive core matching and detection from component sections
@@ -113,77 +114,6 @@ private theorem other_neighbor (simple : ∀ i j, M.Adjacent i j → M.offWeight
   rw [simple i j hj] at h
   omega
 
-namespace CoreEvaluation
-
-variable (C : CoreEvaluation ρ f M t)
-
-theorem at_node {i j : ι} (hi : 3 ≤ M.valency i) (hj : M.Adjacent i j)
-    [FiniteDimensional K (CoreSpace ρ f E S i)]
-    (hd : Module.finrank K (CoreSpace ρ f E S i) ≤ 1) (x : CoreSpace ρ f E S i) :
-    ((C.ev i j x).1 = 0 → x = 0) ∧
-    ∀ k, M.Adjacent i k → C.ev i k x = ((C.ev i j x).1,0) := by
-  obtain ⟨y,hy⟩ := C.unitNormal i hi
-  obtain ⟨hx,h⟩ := QHD.Log.generated_by_normal (M.Adjacent i) (C.ev i) hd _ hy hj x
-  exact ⟨fun hz => by rw [hz,zero_smul] at hx; exact hx,h⟩
-
-include C in
-theorem coordinates (o : ProjectiveLineRestrictions ρ f E M O 0)
-    (l : ProjectiveLineRestrictions ρ f E M L (logDegree M))
-    (hc : M.CutConnected) (nodes : TwoNodes M)
-    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1)
-    (hd : ∀ i, M.entry i i ≤ -2) :
-    CoreCoordinates ρ f E M S := by
-  intro x
-  let u : ∀ i, CoreSpace ρ f E S i := fun i =>
-    restriction ρ f E S 0 (basisCycle i) x
-  let a := fun i j => (C.ev i j (u i)).1
-  have cross (i j : ι) (e : CoreEdge M i j) : (C.ev i j (u i)).2 = a j i :=
-    C.crossing x i j e
-  have node (i j : ι) (e : CoreEdge M i j) (hi : 3 ≤ M.valency i) :
-      (a i j = 0 → u i = 0) ∧ ∀ k, M.Adjacent i k → C.ev i k (u i) = (a i j,0) := by
-    obtain ⟨fin,h⟩ := core_dimension o l t i
-    letI := fin
-    exact C.at_node hi e.2.2 (by omega) (u i)
-  have chain (i j k : ι) (hi : M.valency i = 2) (hj : M.Adjacent i j)
-      (hk : M.Adjacent i k) (ne : j ≠ k) :
-      Function.Injective (C.ev i j) ∧ C.ev i k (u i) =
-        (a i j + ((-M.entry i i : ℤ) : K) * (C.ev i j (u i)).2,-(C.ev i j (u i)).2) := by
-    obtain ⟨fin,h⟩ := core_dimension o l t i
-    letI := fin
-    obtain ⟨hin,he⟩ := (C.glue i j k hi hj hk ne).identify (by omega)
-    have h₀ : 0 ≤ -M.entry i i := by have := hd i; omega
-    have hcst : (((-M.entry i i).toNat : ℕ) : K) = ((-M.entry i i : ℤ) : K) := by
-      rw [← Int.cast_natCast,Int.toNat_of_nonneg h₀]
-    have eq := he (u i)
-    rw [hcst] at eq
-    exact ⟨hin,eq⟩
-  refine ⟨a,⟨?_,?_,?_⟩,?_⟩
-  · intro i j e hi
-    exact (cross i j e).symm.trans (congrArg Prod.snd ((node i j e hi).2 j e.2.2))
-  · intro i j k e g hi
-    exact (congrArg Prod.fst ((node i j e hi).2 k g.2.2)).symm
-  · intro i j k e g ne hi
-    have eq := (chain i j k hi e.2.2 g.2.2 ne).2
-    rw [cross i j e] at eq
-    exact ⟨congrArg Prod.fst eq,(cross i k g).symm.trans (congrArg Prod.snd eq)⟩
-  · intro h
-    apply C.detect
-    intro i hi
-    obtain ⟨j,e⟩ := core_neighbor hc nodes hi
-    by_cases h₃ : 3 ≤ M.valency i
-    · exact (node i j e h₃).1 (h i j e)
-    have h₂ : M.valency i = 2 := by
-      by_cases h₂ : 2 ≤ M.valency i
-      · omega
-      · simp [innerCycle,h₂] at hi
-    obtain ⟨k,hk,ne⟩ := other_neighbor simple e.2.2 h₂
-    change u i = 0
-    apply (chain i j k h₂ e.2.2 hk ne).1
-    rw [map_zero]
-    exact Prod.ext (h i j e) ((cross i j e).trans (h j i e.symm))
-
-end CoreEvaluation
-
 namespace CoreEndpointEvaluation
 
 variable (C : CoreEndpointEvaluation ρ f M t)
@@ -254,6 +184,48 @@ theorem coordinates (o : ProjectiveLineRestrictions ρ f E M O 0)
     exact Prod.ext (h i j e) ((cross i j e).trans (h j i e.symm))
 
 end CoreEndpointEvaluation
+
+namespace CoreEvaluation
+
+variable (C : CoreEvaluation ρ f M t)
+
+theorem at_node {i j : ι} (hi : 3 ≤ M.valency i) (hj : M.Adjacent i j)
+    [FiniteDimensional K (CoreSpace ρ f E S i)]
+    (hd : Module.finrank K (CoreSpace ρ f E S i) ≤ 1) (x : CoreSpace ρ f E S i) :
+    ((C.ev i j x).1 = 0 → x = 0) ∧
+    ∀ k, M.Adjacent i k → C.ev i k x = ((C.ev i j x).1,0) := by
+  obtain ⟨y,hy⟩ := C.unitNormal i hi
+  obtain ⟨hx,h⟩ := QHD.Log.generated_by_normal (M.Adjacent i) (C.ev i) hd _ hy hj x
+  exact ⟨fun hz => by rw [hz,zero_smul] at hx; exact hx,h⟩
+
+include C in
+/-- The legacy gluing hypothesis gives the endpoint interface by the
+existing dimension bound and `ChainGlue.identify`. Both interfaces now
+use the same proof of detection and matching on the whole core. -/
+def toEndpointEvaluation
+    (o : ProjectiveLineRestrictions ρ f E M O 0)
+    (l : ProjectiveLineRestrictions ρ f E M L (logDegree M)) :
+    CoreEndpointEvaluation ρ f M t where
+  ev := C.ev
+  unitNormal := C.unitNormal
+  endpoints i j k hi hj hk ne := by
+    obtain ⟨fin,h⟩ := core_dimension o l t i
+    letI := fin
+    exact (C.glue i j k hi hj hk ne).identify (by omega)
+  crossing := C.crossing
+  detect := C.detect
+
+include C in
+theorem coordinates (o : ProjectiveLineRestrictions ρ f E M O 0)
+    (l : ProjectiveLineRestrictions ρ f E M L (logDegree M))
+    (hc : M.CutConnected) (nodes : TwoNodes M)
+    (simple : ∀ i j, M.Adjacent i j → M.offWeight i j = 1)
+    (hd : ∀ i, M.entry i i ≤ -2) :
+    CoreCoordinates ρ f E M S :=
+  (C.toEndpointEvaluation o l).coordinates o l hc nodes simple hd
+
+end CoreEvaluation
+
 end QHD.StacksBridge
 
 #print axioms QHD.StacksBridge.core_dimension
