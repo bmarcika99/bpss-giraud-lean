@@ -30,17 +30,6 @@ The proof follows the Giraud approach, combining intersection lattice computatio
 
 This repository contains the algebraic cohomological core of the BPSS proof. 
 
-## Good characteristic
-
-The formalization also proves a good-characteristic extension of the same intrinsic bound:
-[`QHD.StacksBridge.abc_logarithmic_bound_goodCharacteristic`](QHD/StacksBridge/ABCGoodCharacteristic.lean).
-The geometric hypotheses and conclusion are unchanged; `[CharZero K]` is replaced by
-`M.GoodCharacteristic K`, the nonvanishing in the coefficient field of the graph-dependent integer `M.badCharacteristicInteger`.
-The integer is proved nonzero, and characteristic zero is automatically good. Thus, for each fixed graph, the bound holds in all but finitely many prime characteristics, including over finite fields of good characteristic.
-The certificate controls the required denominators, matrix determinants, finitely many residues on a bounded exceptional thickening, and the number of available scalars for the geometric charts.
-
-The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about complex Milnor fibres.
-
 ## Application to rational homology disk smoothings
 
 Together with established results in the literature, the formalized inequality implies Theorem 1.1 of BPSS:
@@ -52,6 +41,17 @@ Indeed, Artin's algebraization theorem and the comparison of algebraic and analy
 By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
 
 The formalization of these classical comparison and smoothing-theoretic results is ongoing.
+
+## Good characteristic
+
+The formalization also proves a good-characteristic extension of the same intrinsic bound:
+[`QHD.StacksBridge.abc_logarithmic_bound_goodCharacteristic`](QHD/StacksBridge/ABCGoodCharacteristic.lean).
+The geometric hypotheses and conclusion are unchanged; `[CharZero K]` is replaced by
+`M.GoodCharacteristic K`, the nonvanishing in the coefficient field of the graph-dependent integer `M.badCharacteristicInteger`.
+The integer is proved nonzero, and characteristic zero is automatically good. Thus, for each fixed graph, the bound holds in all but finitely many prime characteristics, including over finite fields of good characteristic.
+The certificate controls the required denominators, matrix determinants, finitely many residues on a bounded exceptional thickening, and the number of available scalars for the geometric charts.
+
+The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about complex Milnor fibres.
 
 ## Implementation
 
