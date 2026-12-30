@@ -36,7 +36,7 @@ Together with established results in the literature, the formalized inequality i
 
 **A normal complex surface singularity whose minimal good resolution graph has at least two nodes does not admit a rational homology disk (QHD) smoothing.**
 
-Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes $\mathcal A$, $mathcal B$ or $mathcal C$.
+Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes $\mathcal A$, $\mathcal B$ or $\mathcal C$.
 
 By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
 
