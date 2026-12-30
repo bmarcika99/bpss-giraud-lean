@@ -40,8 +40,6 @@ Indeed, Artin's algebraization theorem and the comparison of algebraic and analy
 
 By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
 
-The formalization of these classical comparison and smoothing-theoretic results is ongoing.
-
 ## Good characteristic
 
 The formalization also proves a good-characteristic extension of the same intrinsic bound:
