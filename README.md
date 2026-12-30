@@ -10,7 +10,7 @@ M. Beke, H. Park, D. Shin and A. I. Stipsicz,
 
 ## Main theorem
 
-Let \(V\) be a resolution of a rational surface singularity with exceptional divisor \(E=\bigcup_i E_i\), whose weighted dual graph is an ABC graph with at least two nodes. Writing \(d_i=-E_i^2\), the logarithmic tangent cohomology satisfies
+Let $V$ be a resolution of a rational surface singularity with exceptional divisor $E=\bigcup_i E_i$, whose weighted dual graph is an ABC graph with at least two nodes. Writing $d_i=-E_i^2$, the logarithmic tangent cohomology satisfies
 
 $$
 h^1(V,\Theta_V(-\log E))+\sum_i(d_i-3)\leq 0.
@@ -36,7 +36,7 @@ Together with established results in the literature, the formalized inequality i
 
 **A normal complex surface singularity whose minimal good resolution graph has at least two nodes does not admit a rational homology disk (QHD) smoothing.**
 
-Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes A, B or C.
+Indeed, Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology allow the bound to be applied to complex analytic surface singularities. Durfee's formula implies that a singularity admitting a QHD smoothing is rational, while the graph restrictions of [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) force its resolution graph, if it has at least two nodes, to belong to one of the classes $\mathcal A$, $mathcal B$ or $mathcal C$.
 
 By [Wahl's dimension formula](https://arxiv.org/abs/1005.2199) (Theorem 8.1), the left-hand side of the formalized inequality is precisely the dimension of a QHD smoothing component. Its nonpositivity contradicts the positive dimension of any smoothing component.
 
@@ -51,7 +51,7 @@ The geometric hypotheses and conclusion are unchanged; `[CharZero K]` is replace
 The integer is proved nonzero, and characteristic zero is automatically good. Thus, for each fixed graph, the bound holds in all but finitely many prime characteristics, including over finite fields of good characteristic.
 The certificate controls the required denominators, matrix determinants, finitely many residues on a bounded exceptional thickening, and the number of available scalars for the geometric charts.
 
-The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about complex Milnor fibres.
+The original characteristic-zero theorem remains available. This extension is an algebraic cohomology result, not a positive-characteristic statement about Milnor fibres.
 
 ## Implementation
 
