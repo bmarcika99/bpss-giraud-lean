@@ -8,7 +8,7 @@ This repository proves the [algebraic logarithmic bound of Theorem 4.2](QHD/Stac
 
 ## The logarithmic bound (Theorem 4.2)
 
-Let $A$ be a local algebra essentially of finite type over a characteristic-zero field $K$. Suppose $f\colon V\to\operatorname{Spec} A$ is projective and an isomorphism over the punctured spectrum. The [full exceptional divisor](QHD/StacksBridge/FullExceptionalDivisor.lean) consists of embedded projective lines $D_i$ with effective Cartier ideals. They cover the components of the closed fibre and realize the negative definite intersection matrix $M$.
+Let $A$ be a local algebra essentially of finite type over a characteristic-zero field $K$. Suppose $f\colon V\to\text{Spec} A$ is projective and an isomorphism over the punctured spectrum. The [full exceptional divisor](QHD/StacksBridge/FullExceptionalDivisor.lean) consists of embedded projective lines $D_i$ with effective Cartier ideals. They cover the components of the closed fibre and realize the negative definite intersection matrix $M$.
 
 [`Built`](QHD/Lattice/Construction.lean) and [`MatrixRealization`](QHD/Lattice/MatrixBridge.lean) exhibit the weighted graph of $M$ as an ABC graph. [`TwoNodes`](QHD/Geometry/CoreFields.lean) requires two distinct vertices of valency at least three. Write $D=\bigcup_i D_i$ and $d_i=-D_i^2$. The [logarithmic tangent sheaf](QHD/StacksBridge/LogTangentKernel.lean) $S=\Theta_V(-\log D)$ is the intersection of the kernels of the normal derivative maps along the $D_i$.
 
