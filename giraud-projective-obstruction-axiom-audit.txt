@@ -1,0 +1,30 @@
+'AlgebraicGeometry.qhd_isIso_fiberToSpecResidueField_genericPoint_of_isBirational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Stacks.SteinFactorization.qhd_isIso_c_of_isNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.resolution_structureSheaf_pushforward_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.resolution_unit_pushforward_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.resolution_structureSheaf_pushforward_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.resolution_higherDirectImage_stalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.finite_coordinate_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.surface_chart_meets_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.integral_of_geometrically_connected_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.clopen_constant_on_basic_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.connected_points_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.complexManifold_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.HodgeComparison.forms_of_smooth_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.HodgeComparison.projective_surface_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.HodgeComparison.compact_comparisons_of_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.SurfaceFamily.StalkParameter.giraud_wahl_of_projective_surfaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.no_qhd_giraud_of_projective_surfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the axiom check for all 17 declarations.

@@ -1,0 +1,36 @@
+'QHD.StacksBridge.Analytification.LineCover.Windows.TopInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.LineCover.Windows.OverlapPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.LineCover.Windows.solve_near_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.LineCover.Windows.solve_near_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.LineCover.Windows.finite_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.finite_function_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.finite_pull_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.positive_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QHD.StacksBridge.Analytification.functionComparisonMap_bijective_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.functionComparisonMap_bijective_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.covectorComparisonMap_bijective_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.covectorComparisonMap_bijective_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.volumeComparisonMap_bijective_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.volumeComparisonMap_bijective_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QHD.StacksBridge.Analytification.projective_formsComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the axiom check for all 15 declarations.

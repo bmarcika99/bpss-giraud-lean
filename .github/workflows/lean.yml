@@ -52,14 +52,17 @@ jobs:
 
       - name: Build BPSS theorem
         run: |
-          lake build --log-level=error \
+          lake --log-level=error build \
+            QHD.StacksBridge.ABCLogarithmicBound \
             QHD.StacksBridge.ABCGoodCharacteristic \
-            QHD.StacksBridge.ABCLogarithmicBound
+            QHD.StacksBridge.GiraudProjectiveObstruction
 
       - name: Verify axiom dependencies
         run: |
           lake env lean QHD/BPSSCoreAxiomAudit.lean
           lake env lean QHD/GoodCharacteristicFinalAxiomAudit.lean
+          lake env lean QHD/AnalyticPositiveComparisonsAxiomAudit.lean
+          lake env lean QHD/GiraudProjectiveObstructionAxiomAudit.lean
 
       - name: Check pristine Stacks
         run: |

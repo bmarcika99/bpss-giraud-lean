@@ -1,0 +1,111 @@
+import QHD.StacksBridge.AxisAdjunctionData
+import QHD.CrossingFamily
+import QHD.StacksBridge.AxisCharts
+
+/-! # The scalar line charts applied to the proper flat family -/
+
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u v w
+
+namespace QHD.StacksBridge
+open QHD.Numerical QHD.Geometry QHD.Deformation QHD.Lattice
+
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 300000
+attribute [local instance] normalSum_qc CartierConfiguration.logLine_coherent
+
+variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
+    {K A : Type u} [Field K] [CommRing A]
+    {X : Scheme.{u}} {E : ι → X.IdealSheafData} {T : X.Modules}
+    {ρ : K →+* A} {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
+    {k : Kind} {g : QHD.Lattice.Graph} {m : ℕ} {Y : ι → EmbeddedLine ρ f}
+    {V : OpenCech.Cover X} [Algebra K Γ(X,V.U)] [Algebra K Γ(X,V.V)]
+    [T.IsQuasicoherent] [IsLocallyNoetherian X] [(structureModule X).IsCoherent]
+
+namespace AxisAdjunction
+
+variable {D : OpenCech.NormalEquations Y M T V} [D.presentation.logSheaf.IsCoherent]
+    (G : AxisAdjunction D E H)
+
+include G in
+theorem bound [Algebra ℚ K] [CharZero K]
+    [IsLocalRing A] [IsNoetherianRing A] [IsProper f]
+    (r : ExceptionalFamily f E) (b : Built k g m) (a : MatrixRealization g k.finalWeight M) :
+    (hDim ρ f 1 D.presentation.logSheaf : ℤ) + M.matrixFramingSum ≤ 0 :=
+  (G.crossing b a).bound r b a
+
+end AxisAdjunction
+
+end QHD.StacksBridge
+
+#print axioms QHD.StacksBridge.AxisAdjunction.crossing
+#print axioms QHD.StacksBridge.AxisAdjunction.bound
+
+namespace QHD.StacksBridge
+open QHD.Numerical QHD.Geometry QHD.Deformation QHD.Lattice
+open QHD.Deformation.RationalHomology
+open Stacks.AlgebraicGeometry.CoherenceCriteria
+
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 200000
+attribute [local instance] normalSum_qc CartierConfiguration.logLine_coherent
+
+variable {ι : Type v} [Fintype ι] [DecidableEq ι] {M : Intersection ι}
+    {K A : Type u} [Field K] [CommRing A] [Algebra ℚ K] [CharZero K]
+    {X : Scheme.{u}} {E : ι → X.IdealSheafData} {T : X.Modules}
+    {f : X ⟶ Spec (.of A)} {H : Type w} [Field H] [Algebra K H]
+    {k : Kind} {g : QHD.Lattice.Graph} {m : ℕ}
+    {V : OpenCech.Cover X} [Algebra K Γ(X,V.U)] [Algebra K Γ(X,V.V)]
+    [Algebra K A] [IsNoetherianRing A] [IsProper f] [T.IsCoherent]
+    {C : ι → EmbeddedLine (algebraMap K A) f}
+
+/-- Derive the coherence inputs before formulating the chart data. -/
+abbrev AxisInput (D : OpenCech.NormalEquations C M T V)
+    (E : ι → X.IdealSheafData)
+    (H : Type w) [Field H] [Algebra K H] :=
+  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  letI : T.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent T
+  letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
+  letI : D.presentation.logSheaf.IsCoherent := D.log_coherent
+  AxisAdjunction D E H
+
+variable {B R : Type u} [CommRing B] [CommRing R] [IsDomain R]
+    [Algebra K B] [Algebra R B] [Module.Flat R B]
+    [IsNoetherianRing B] [Algebra.EssFiniteType K B]
+    {π : B →ₐ[K] A} {t : B} [IsLocalRing A]
+    {J : Type u} [Field J] {Z₀ Z : SurfaceData K} {W : SurfaceData J}
+    {F : TopCat.{0}} [Z₀.tangent.IsCoherent]
+
+theorem axes_betti_two (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
+    (r : ExceptionalFamily f E) (D : OpenCech.NormalEquations C M T V)
+    (G : AxisInput D E H)
+    (P : FibreData π t R) (U : FamilyComparison P.onto t ι f (structureModule X) T Z₀ Z W F)
+    [PathConnectedSpace F] (hf : FiniteHomology F) (ht : IsZero (RationalHomology.H F 4)) :
+    1 + betti F 1 + betti F 3 ≤ betti F 2 := by
+  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  letI : T.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent T
+  letI : (structureModule X).IsCoherent := structureSheaf_isCoherent X
+  letI : D.presentation.logSheaf.IsCoherent := D.log_coherent
+  let G' : AxisAdjunction D E H := G
+  exact crossings_betti_two b a r D (G'.crossing b a) P U hf ht
+
+theorem no_qhd_axes_family (b : Built k g m) (a : MatrixRealization g k.finalWeight M)
+    (r : ExceptionalFamily f E) (D : OpenCech.NormalEquations C M T V)
+    (G : AxisInput D E H)
+    (P : FibreData π t R) (U : FamilyComparison P.onto t ι f (structureModule X) T Z₀ Z W F)
+    (disk : IsDisk F) : False := by
+  letI := disk.1
+  have e := axes_betti_two b a r D G P U disk.finite (disk.2 4 (by decide))
+  rw [betti_vanish (disk.2 1 (by decide)),betti_vanish (disk.2 3 (by decide)),
+    betti_vanish (disk.2 2 (by decide))] at e
+  omega
+
+end QHD.StacksBridge
+
+#print axioms QHD.StacksBridge.axes_betti_two
+#print axioms QHD.StacksBridge.no_qhd_axes_family
