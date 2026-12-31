@@ -26,7 +26,7 @@ $$
 
 The [good-characteristic version](QHD/StacksBridge/ABCGoodCharacteristic.lean) of these cohomological results applies whenever `M.badCharacteristicInteger` is nonzero in $K$. The projective obstruction below uses fields embedded in $\mathbb C$.
 
-## The projective obstruction (Part A of the formalization)
+## The projective obstruction
 
 Here $V$ is the base change of the resolution to the local ring of the marked point. Write $\beta$ for the dimension over $K$ of [`liftingQuotient`](QHD/Deformation/SpecialFibre.lean). This is the quotient of the $K$-derivations of the special-fibre local ring by those lifting to derivations of the total local ring that kill the parameter. For a space $F$ write $e_4(F)=\sum_{n=0}^4(-1)^n\dim_{\mathbb Q}H_n(F;\mathbb Q)$.
 
