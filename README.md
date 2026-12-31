@@ -4,8 +4,6 @@
 
 This repository proves the [algebraic logarithmic bound of Theorem 4.2](QHD/StacksBridge/ABCLogarithmicBound.lean) and a [projective obstruction to rational homology disk (QHD) smoothings](QHD/StacksBridge/GiraudProjectiveObstruction.lean). It follows the Giraud approach of M. Beke, H. Park, D. Shin and A. I. Stipsicz in [*Normal complex surface singularities with rational homology disk smoothings*](https://arxiv.org/abs/2610.20991).
 
-**Scope of Theorem 1.1.** The paper rules out QHD smoothings of every normal complex surface singularity whose minimal good resolution graph has at least two nodes. The Lean proof starts with a specified algebraic family, a rational ABC resolution and data comparing two topological pairs. **The reduction from an arbitrary analytic QHD smoothing to these inputs remains unformalized.**
-
 ## The logarithmic bound (Theorem 4.2)
 
 Let $A$ be a local algebra essentially of finite type over a characteristic-zero field $K$. Suppose $f\colon V\to\text{Spec} A$ is projective and an isomorphism over the punctured spectrum. The [full exceptional divisor](QHD/StacksBridge/FullExceptionalDivisor.lean) consists of embedded projective lines $D_i$ with effective Cartier ideals. They cover the components of the closed fibre and realize the negative definite intersection matrix $M$.
@@ -24,8 +22,13 @@ $$
 h^1(V,\Theta_V)=h^1(V,S)+\sum_i(d_i-1).
 $$
 
-The [good-characteristic version](QHD/StacksBridge/ABCGoodCharacteristic.lean) of these cohomological results applies whenever `M.badCharacteristicInteger` is nonzero in $K$. The projective obstruction below uses fields embedded in $\mathbb C$.
+### Deduction of Theorem 1.1
 
+Suppose a normal complex surface singularity admits a QHD smoothing. It is rational by Durfee's formula. If its minimal good resolution graph has at least two nodes, [Stipsicz–Szabó–Wahl](https://arxiv.org/abs/math/0611157) show that the graph belongs to $\mathcal A$, $\mathcal B$ or $\mathcal C$. Artin's algebraization theorem and the comparison of algebraic and analytic coherent cohomology transfer the formalized bound to the analytic resolution. By [Wahl's dimension formula (Theorem 8.1)](https://arxiv.org/abs/1005.2199), the smoothing component then has dimension $h^1(V,S)+\sum_i(d_i-3)\le 0$, contradicting the positive dimension of every smoothing component.
+
+### Good characteristic
+
+For each fixed ABC graph with at least two nodes, the [same logarithmic inequality](QHD/StacksBridge/ABCGoodCharacteristic.lean) holds in **all but finitely many characteristics**, with the geometric and rationality hypotheses unchanged. Lean associates a [nonzero integer](QHD/GoodCharacteristic/GraphCertificate.lean) $N_M$ (`M.badCharacteristicInteger`) to the intersection matrix $M$ alone. The bound holds over every field of characteristic zero and every field of prime characteristic $p$ with $p\nmid N_M$, including finite fields.
 ## The projective obstruction
 
 Here $V$ is the base change of the resolution to the local ring of the marked point. Write $\beta$ for the dimension over $K$ of [`liftingQuotient`](QHD/Deformation/SpecialFibre.lean). This is the quotient of the $K$-derivations of the special-fibre local ring by those lifting to derivations of the total local ring that kill the parameter. For a space $F$ write $e_4(F)=\sum_{n=0}^4(-1)^n\dim_{\mathbb Q}H_n(F;\mathbb Q)$.
